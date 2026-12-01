@@ -113,8 +113,9 @@
   const CHAVE_UID = P + 'nuvem-uid'; // conta que já juntou o progresso deste aparelho
   let fbAuth = null, docNuvem = null, pararNuvem = null, tNuvem;
 
-  // marcação que vale guardar: de ponto marcável ou de ponto que não existe mais nos dados
-  function guardar(id) { return !porId.has(id) || marcavel(porId.get(id)); }
+  // toda marcação fica guardada (mesmo se o ponto mudar para uma categoria que não conta): nunca perder progresso.
+  // A contagem só soma o que é marcável, então id extra não infla a porcentagem.
+  function guardar(id) { return Number.isInteger(+id); }
 
   function salvarFeitos() {
     gravar(CHAVE_FEITOS, [...feitos]);
