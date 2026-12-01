@@ -828,6 +828,9 @@
     $('#so-100').addEventListener('click', () => {
       largarSo();
       ocultas = new Set(D.categorias.filter((c) => !c.cem).map((c) => c.id));
+      esconderFeitos = true; // no 100% o que já foi feito some do mapa
+      gravar(CHAVE_ESC_FEITOS, true);
+      $('#esconder-feitos').checked = true;
       mudouFiltro();
     });
     $('#esconder-feitos').addEventListener('change', (e) => {
