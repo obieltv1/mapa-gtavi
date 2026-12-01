@@ -299,3 +299,4 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
 .g-checks input:checked+span{color:var(--texto-2);text-decoration:line-through;text-decoration-color:var(--verde)}
 .g-checks strong{color:var(--texto);font-weight:600}
 .g-checks input:checked+span strong{color:var(--texto-2)}
+.chip-cem{border-color:var(--sol);color:var(--sol);font-weight:600}

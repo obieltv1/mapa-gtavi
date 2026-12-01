@@ -825,6 +825,11 @@
     });
     $('#mostrar-tudo').addEventListener('click', () => { largarSo(); ocultas.clear(); mudouFiltro(); });
     $('#esconder-tudo').addEventListener('click', () => { largarSo(); D.categorias.forEach((c) => ocultas.add(c.id)); mudouFiltro(); });
+    $('#so-100').addEventListener('click', () => {
+      largarSo();
+      ocultas = new Set(D.categorias.filter((c) => !c.cem).map((c) => c.id));
+      mudouFiltro();
+    });
     $('#esconder-feitos').addEventListener('change', (e) => {
       esconderFeitos = e.target.checked;
       gravar(CHAVE_ESC_FEITOS, esconderFeitos);
