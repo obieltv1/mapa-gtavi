@@ -26,6 +26,11 @@
   let fechadas = new Set(ler(CHAVE_FECHADAS, []));
   const conta = (c) => secaoPorId.get(grupoPorId.get(c.g).s).conta; // categoria que vale progresso
   const marcavel = (l) => conta(catPorId.get(l.c)); // só Coleções e Atividades dão para marcar (como no MapGenie)
+  // v18: ponto "irmão" (alt = id do principal) é outro lugar possível da mesma coisa: marca junto e não conta de novo
+  const chave = (l) => l.alt || l.id;
+  const irmaos = new Map(); // chave -> ids (principal e irmãos)
+  const feito = (l) => (irmaos.get(chave(l)) || [l.id]).some((id) => feitos.has(id));
+  const unico = (l) => !l.alt;
   let feitos = new Set(ler(CHAVE_FEITOS, []));
   let ocultas = null; // Set de ids de categoria
   let esconderFeitos = ler(CHAVE_ESC_FEITOS, false);
@@ -33,8 +38,21 @@
   let so = ler(CHAVE_SO, null);
   let vista = ler(CHAVE_VISTA, 'tipo');
 
+  // v18: pontos no mesmo lugar abrem em leque (ox/oy = deslocamento em raios), senão um ícone esconde o outro
+  function projetarComLeque() {
+    L.CircleMarker.prototype._project.call(this);
+    const o = this.options;
+    if (o.ox || o.oy) {
+      const r = raio(); // em raios do ícone, igual para o ícone e o anel de seleção
+      this._point = this._point.add([o.ox * r, o.oy * r]);
+      this._updateBounds();
+    }
+  }
+  const Anel = L.CircleMarker.extend({ _project: projetarComLeque });
+
   // marcador: ícone do MapGenie desenhado no canvas; feito = apagado + selo verde com check
   const Ponto = L.CircleMarker.extend({
+    _project: projetarComLeque,
     _updatePath() {
       if (!SPRITE.complete || !SPRITE.naturalWidth) return;
       const ctx = this._renderer._ctx, p = this._point, r = this._radius, o = this.options;
@@ -67,7 +85,7 @@
   }
 
   function estilo(l) {
-    return { radius: raio(), ic: catPorId.get(l.c).ic, feito: marcavel(l) && feitos.has(l.id), weight: 0, bubblingMouseEvents: false };
+    return { radius: raio(), ic: catPorId.get(l.c).ic, feito: marcavel(l) && feito(l), weight: 0, bubblingMouseEvents: false };
   }
 
   // ícone da lista (folha icones/lista.png)
@@ -89,6 +107,13 @@
     ocultas = new Set(salvas || D.categorias.filter((c) => OCULTAS_PADRAO.includes(c.en)).map((c) => c.id));
     // id que não está nos dados (ponto tirado numa atualização) fica guardado: se ele voltar, volta marcado
     feitos = new Set([...feitos].filter(guardar));
+    // irmãos: principal + outros lugares possíveis; qualquer um marcado = todos feitos (marcação antiga nunca se perde)
+    D.locais.forEach((l) => {
+      const k = chave(l);
+      if (!irmaos.has(k)) irmaos.set(k, []);
+      irmaos.get(k).push(l.id);
+    });
+    calcularVizinhos();
 
     montarMapa();
     if (so && !catPorId.has(so.c)) so = null;
@@ -250,7 +275,7 @@
       l._m = new Ponto([l.lat, l.lng], estilo(l));
       l._m.on('click', () => abrir(l.id, false));
     });
-    selecao = L.circleMarker([0, 0], { radius: raio() + 6, color: '#FF3E8A', weight: 3, fill: false, interactive: false });
+    selecao = new Anel([0, 0], { radius: raio() + 6, color: '#FF3E8A', weight: 3, fill: false, interactive: false });
     desenharPontos();
     SPRITE.addEventListener('load', desenharPontos);
     mapa.on('zoomend', () => {
@@ -283,12 +308,64 @@
   }
 
   function visivel(l) {
-    return !ocultas.has(l.c) && !(esconderFeitos && feitos.has(l.id));
+    return !ocultas.has(l.c) && !(esconderFeitos && feito(l));
+  }
+
+  // v18: vizinhos = pontos a menos de ~6 metros do jogo (no zoom máximo um cobriria o outro)
+  const PERTO_GRAUS = 0.00026;
+  function calcularVizinhos() {
+    const grade = new Map(), cel = (v) => Math.floor(v / PERTO_GRAUS);
+    D.locais.forEach((l) => {
+      l._viz = [];
+      const k = cel(l.lat) + ':' + cel(l.lng);
+      if (!grade.has(k)) grade.set(k, []);
+      grade.get(k).push(l);
+    });
+    D.locais.forEach((l) => {
+      const a = cel(l.lat), b = cel(l.lng);
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+        (grade.get((a + i) + ':' + (b + j)) || []).forEach((o) => {
+          if (o !== l && Math.hypot(o.lat - l.lat, o.lng - l.lng) < PERTO_GRAUS) l._viz.push(o);
+        });
+      }
+    });
+  }
+
+  // leque: cada grupo de pontos visíveis no mesmo lugar fica em círculo em volta do lugar
+  function abrirLeque() {
+    const vistos = new Set();
+    D.locais.forEach((l) => { l._m.options.ox = 0; l._m.options.oy = 0; });
+    D.locais.forEach((l) => {
+      if (vistos.has(l) || !visivel(l) || !l._viz.length) return;
+      const grupo = [], fila = [l];
+      vistos.add(l);
+      while (fila.length) {
+        const x = fila.pop();
+        grupo.push(x);
+        x._viz.forEach((o) => { if (!vistos.has(o) && visivel(o)) { vistos.add(o); fila.push(o); } });
+      }
+      if (grupo.length < 2) return;
+      grupo.sort((a, b) => a.id - b.id);
+      const n = grupo.length, R = n === 2 ? 1.05 : 1.05 / Math.sin(Math.PI / n);
+      grupo.forEach((x, i) => {
+        const ang = (n === 2 ? 0 : -Math.PI / 2) + (2 * Math.PI * i) / n;
+        x._m.options.ox = R * Math.cos(ang);
+        x._m.options.oy = R * Math.sin(ang);
+      });
+    });
   }
 
   function desenharPontos() {
     grupoPontos.clearLayers();
+    abrirLeque();
     D.locais.forEach((l) => { if (visivel(l)) grupoPontos.addLayer(l._m); });
+    if (atual && mapa.hasLayer(selecao)) posicionarSelecao(atual);
+  }
+
+  function posicionarSelecao(l) {
+    selecao.options.ox = l._m.options.ox || 0;
+    selecao.options.oy = l._m.options.oy || 0;
+    selecao.setLatLng([l.lat, l.lng]);
   }
 
   // ---------- filtros ----------
@@ -323,9 +400,9 @@
       const id = +b.dataset.c, on = !ocultas.has(id);
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', String(on));
-      const ls = locaisPorCat.get(id), c = catPorId.get(id);
+      const ls = locaisPorCat.get(id).filter(unico), c = catPorId.get(id);
       if (conta(c)) {
-        const f = ls.filter((l) => feitos.has(l.id)).length;
+        const f = ls.filter(feito).length;
         b.querySelector('small').textContent = `${f}/${ls.length}`;
         b.classList.toggle('completa', f === ls.length);
       } else {
@@ -348,8 +425,8 @@
   // ---------- progresso ----------
   function atualizarProgresso() {
     // só Coleções e Atividades contam (Locais é referência, como no MapGenie)
-    const valem = D.locais.filter((l) => conta(catPorId.get(l.c)));
-    const total = valem.length, feitosN = valem.filter((l) => feitos.has(l.id)).length;
+    const valem = D.locais.filter((l) => unico(l) && conta(catPorId.get(l.c)));
+    const total = valem.length, feitosN = valem.filter(feito).length;
     const pct = total ? Math.round((feitosN / total) * 1000) / 10 : 0;
     const pctTxt = pct.toString().replace('.', ',');
     $('#progresso-mini').innerHTML = `<b>${feitosN}</b>/${total}<span>${pctTxt}% feito</span>`;
@@ -382,7 +459,7 @@
       if (!bs.has(l.r)) bs.set(l.r, [0, 0]);
       const v = bs.get(l.r);
       v[1]++;
-      if (feitos.has(l.id)) v[0]++;
+      if (feito(l)) v[0]++;
     });
     const nome = (id) => D.regioes[id] || '';
     let h = '';
@@ -406,7 +483,7 @@
         const cats = D.categorias.filter((c) => c.g === g.id).sort((a, b) => a.ordem - b.ordem);
         let gt = 0, gf = 0, linhas = '';
         cats.forEach((c) => {
-          const ls = locaisPorCat.get(c.id), t = ls.length, f = ls.filter((l) => feitos.has(l.id)).length;
+          const ls = locaisPorCat.get(c.id).filter(unico), t = ls.length, f = ls.filter(feito).length;
           gt += t; gf += f;
           linhas += linhaProg(`data-so="${c.id}"`, ico(c), c.nome, f, t);
         });
@@ -468,7 +545,7 @@
   function irParaBairro(r) {
     const ls = D.locais.filter((l) => l.r === r && marcavel(l));
     if (!ls.length) return;
-    const falta = ls.filter((l) => !feitos.has(l.id)).length;
+    const falta = ls.filter((l) => unico(l) && !feito(l)).length;
     mostrarArea(ls);
     aviso(falta ? `${D.regioes[r]}: falta${falta > 1 ? 'm' : ''} ${falta}.` : `${D.regioes[r]}: tudo feito.`);
   }
@@ -502,6 +579,25 @@
     return out.join('');
   }
 
+  // v18: o que mais tem no mesmo lugar e os outros lugares possíveis da mesma coisa
+  function linkPonto(o) {
+    const co = catPorId.get(o.c);
+    const ok = marcavel(o) && feito(o) ? ' <span class="res-feito">feito</span>' : '';
+    return `<li><a href="#${o.id}" data-ir="${o.id}">${esc(o.t)}</a> <small>(${esc(co.nome)})</small>${ok}</li>`;
+  }
+  function extrasCartao(l) {
+    let h = '';
+    const outros = (irmaos.get(chave(l)) || []).filter((id) => id !== l.id).map((id) => porId.get(id)).filter(Boolean);
+    if (outros.length) {
+      h += `<p class="campo"><strong>Outro lugar possível da mesma coisa:</strong> marcar aqui marca lá também, e conta uma vez só.</p><ul>${outros.map(linkPonto).join('')}</ul>`;
+    }
+    const viz = (l._viz || []).filter((o) => !outros.includes(o));
+    if (viz.length) {
+      h += `<p class="campo"><strong>Neste mesmo lugar também tem (${viz.length}):</strong></p><ul>${viz.slice(0, 12).map(linkPonto).join('')}</ul>`;
+    }
+    return h;
+  }
+
   function abrir(id, centralizar = true) {
     const l = porId.get(id);
     if (!l) return;
@@ -518,14 +614,15 @@
     $('#cartao-cod b').textContent = l.cod || '';
     $('#cartao-cod b').style.fontSize = l.cod && l.cod.length > 14 ? '16px' : '';
     pintarFotos(l);
-    $('#cartao-desc').innerHTML = descricao(l.d) || (c.info ? `<p>${esc(c.info)}</p>` : '');
+    $('#cartao-desc').innerHTML = (descricao(l.d) || (c.info ? `<p>${esc(c.info)}</p>` : '')) + extrasCartao(l);
     $('#btn-feito').hidden = !marcavel(l);
     pintarBotaoSo();
     pintarBotaoFeito();
     cartao.hidden = false;
     cartao.scrollTop = 0;
     fecharGaveta();
-    selecao.setLatLng([l.lat, l.lng]).addTo(mapa);
+    posicionarSelecao(l);
+    selecao.addTo(mapa);
     if (history.replaceState) history.replaceState(null, '', '#' + l.id);
     if (centralizar) irPara(l);
     else afastarDoCartao(l);
@@ -582,16 +679,17 @@
   }
 
   function pintarBotaoFeito() {
-    const b = $('#btn-feito'), f = feitos.has(atual.id);
+    const b = $('#btn-feito'), f = feito(atual);
     b.classList.toggle('feito', f);
     b.textContent = f ? 'Feito  ✓  (toque para desmarcar)' : 'Marcar como feito';
   }
 
   function alternarFeito(l) {
     if (!marcavel(l)) return;
-    if (feitos.has(l.id)) feitos.delete(l.id); else feitos.add(l.id);
+    const ids = irmaos.get(chave(l)) || [l.id];
+    if (feito(l)) ids.forEach((id) => feitos.delete(id)); else feitos.add(chave(l));
     salvarFeitos();
-    l._m.setStyle(estilo(l));
+    ids.forEach((id) => { const x = porId.get(id); if (x) x._m.setStyle(estilo(x)); });
     if (esconderFeitos) desenharPontos();
     pintarFiltros();
     atualizarProgresso();
@@ -621,7 +719,7 @@
         const reg = (l.tg ? ' · ' + esc(l.tg) : '') + (l.r ? ' · ' + esc(D.regioes[l.r]) : '');
         return `<li><button data-ir="${l.id}">${ico(c)}
           <span class="res-txt"><span class="res-t">${esc(l.t)}</span><span class="res-s">${esc(c.nome)}${reg}</span></span>
-          ${marcavel(l) && feitos.has(l.id) ? '<span class="res-feito">feito</span>' : ''}</button></li>`;
+          ${marcavel(l) && feito(l) ? '<span class="res-feito">feito</span>' : ''}</button></li>`;
       }).join('') + (achados.length > 40 ? `<li class="res-vazio">Mostrando 40 de ${achados.length > 400 ? 'mais de 400' : achados.length}. Escreva mais para filtrar.</li>` : '');
     }
     lista.hidden = false;
