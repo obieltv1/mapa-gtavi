@@ -1,0 +1,2621 @@
+{
+  "credito": "Guia feito por King0fCrowes (via BattlefieldNET), traduzido para uso pessoal. Informações de PC Gamer, GamesRadar, IGN, GameSpot, GTABase e outros sites, de novembro de 2026. Onde as fontes discordam, está avisado.",
+  "topicos": [
+    {
+      "id": "perfil",
+      "aba": "Perfil criminoso",
+      "titulo": "Perfil criminoso",
+      "resumo": "Seu jeito de jogar define quem Jason e Lucia viram. Cada um tem o próprio perfil. A escala vai do mais limpo ao pior.",
+      "blocos": [
+        {
+          "tipo": "escala",
+          "itens": [
+            {
+              "nome": "Profissional",
+              "orig": "Professional",
+              "cor": "#FFD34D",
+              "texto": "Furtividade, nocautes sem matar, sair na conversa, apagar câmeras e fugas limpas.",
+              "nota": "Sobe com ações sem matar e gentilezas. Sem lado ruim.",
+              "ico": "perfil-profissional"
+            },
+            {
+              "nome": "Calejado",
+              "orig": "Hardened",
+              "cor": "#FF9A3D",
+              "texto": "Mata inimigo quando precisa, mas não machuca policial nem civil à toa.",
+              "nota": "Igual ao Profissional: sem lado ruim.",
+              "ico": "perfil-calejado"
+            },
+            {
+              "nome": "Violento",
+              "orig": "Violent",
+              "cor": "#B57BFF",
+              "texto": "Pula as opções sem matar e mata inimigos, policiais e civis.",
+              "nota": "Tiro na cabeça empurra para cá.",
+              "ico": "perfil-violento"
+            },
+            {
+              "nome": "Psicopata",
+              "orig": "Psycho",
+              "cor": "#C9C6D9",
+              "texto": "Mata muito policial e civil indefeso, machuca bicho de estimação ou animais (caçar não conta).",
+              "nota": "Não dá para se render, e a polícia pode atirar assim que te vê.",
+              "ico": "perfil-psicopata"
+            },
+            {
+              "nome": "Ponto de ruptura",
+              "orig": "Breaking Point",
+              "cor": "#8E8AA8",
+              "texto": "Último aviso. Pare agora para não cair em Irrecuperável.",
+              "nota": "Ainda dá para voltar.",
+              "ico": "perfil-ruptura"
+            },
+            {
+              "nome": "Irrecuperável",
+              "orig": "Irredeemable",
+              "cor": "#55526B",
+              "texto": "Ficou tempo demais como Psicopata. Isso muda a história.",
+              "nota": "Permanente: sem rendição e a polícia atira assim que te vê.",
+              "ico": "perfil-irrecuperavel"
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Dá para subir e descer",
+              "txt": "Você anda livre pelos quatro primeiros níveis. Só o Irrecuperável é para sempre."
+            },
+            {
+              "t": "Assalto sem sujar o perfil",
+              "txt": "Ameaçar pode; violência te empurra para baixo. Use máscara e apague as câmeras."
+            },
+            {
+              "t": "Coisa pequena conta",
+              "txt": "Fazer carinho em cachorro, gentilezas e ferir em vez de matar ajudam."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rastreadores",
+      "aba": "Rastreadores",
+      "titulo": "Rastreador de carro",
+      "resumo": "Todo carro roubado tem nenhum, padrão ou avançado. Veja como descobrir, como conviver e quem compra.",
+      "blocos": [
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Sem rastreador",
+              "sub": "Em geral, carros mais baratos",
+              "cor": "#4BE3A4",
+              "texto": "Nada para desligar. O **Moses** compra e registra carro sem rastreador a partir do capítulo 2, e o primeiro registro é de graça. O **Pay 'n' Spray** também aceita a partir do capítulo 3.",
+              "nota": "O mais fácil de vender.",
+              "ico": "carro"
+            },
+            {
+              "nome": "Padrão",
+              "sub": "Em geral, carros médios",
+              "cor": "#FFB547",
+              "texto": "Não entrega onde você está, mas não dá para modificar o carro até registrar. O Moses recusa. A partir do capítulo 3, o Pay 'n' Spray registra ou compra.",
+              "nota": "Registre antes de mexer.",
+              "ico": "rastreador-padrao"
+            },
+            {
+              "nome": "Avançado",
+              "sub": "Em geral, carros de luxo",
+              "cor": "#FF3E8A",
+              "texto": "Não sai. Um ícone vermelho fica em cima do minimapa. Se você andar devagar ou parar, um anel vai enchendo; quando enche, a polícia é avisada. Ande rápido até entregar.",
+              "nota": "Mantenha a velocidade.",
+              "ico": "rastreador-avancado"
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Como lidar"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Escanear com o WAiNK",
+              "texto": "[CIMA] abre o celular; segure [RB] para escanear. O cartão mostra o tipo de rastreador e se você precisa do Key Cloner.",
+              "ico": "waink"
+            },
+            {
+              "nome": "Key Cloner",
+              "sub": "Capítulo 3",
+              "texto": "Vem da missão do Randy \"Clonin' Keys, Makin' GS\". Muitos carros de luxo sem chave têm rastreador avançado e precisam dele.",
+              "ico": "key-cloner"
+            },
+            {
+              "nome": "Loja do Randy",
+              "texto": "Perto dela o rastreador avançado desliga e o ícone fica cinza.",
+              "ico": "pino-randy"
+            },
+            {
+              "nome": "Carro avançado mais para frente",
+              "texto": "Depois da missão da Wish List do Randy com o '64 Declasse Mamba GT em Leaf Links, espere a ligação dele. Shacknews e SlashGear dizem que aí o Pay 'n' Spray passa a comprar e registrar carro com rastreador avançado; guias mais antigos dizem que só o Randy aceita.",
+              "nota": "Fontes discordam.",
+              "ico": "carro-avancado"
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Planeje o caminho",
+              "txt": "Uma rodovia ajuda a manter a velocidade."
+            },
+            {
+              "t": "Olho no anel",
+              "txt": "Ele vai enchendo; não é uma velocidade fixa."
+            },
+            {
+              "t": "Batida custa caro",
+              "txt": "O Randy paga bônus por carro em bom estado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relacionamento",
+      "aba": "Relacionamento",
+      "titulo": "Relacionamento",
+      "resumo": "Os quatro níveis do casal Jason e Lucia, do mais frio ao mais quente.",
+      "blocos": [
+        {
+          "tipo": "escala",
+          "itens": [
+            {
+              "nome": "Na reserva",
+              "orig": "Running on Empty · 1 de 4",
+              "cor": "#8E8AA8",
+              "texto": "Esfriou. Ainda são parceiros, mas distantes.",
+              "nota": "Coração partido.",
+              "ico": "coracao-1"
+            },
+            {
+              "nome": "Morno",
+              "orig": "Not So Hot · 2 de 4",
+              "cor": "#B57BFF",
+              "texto": "Parceria mais fria, só de trabalho.",
+              "nota": "PC Gamer, GamesRadar e Polygon chamam de \"Partners in Crime\".",
+              "ico": "coracao-2"
+            },
+            {
+              "nome": "Apaixonados",
+              "orig": "Crazy in Love · 3 de 4",
+              "cor": "#FF6FA8",
+              "texto": "Um coração rosa aparece quando você faz algo que aproxima os dois.",
+              "nota": "Coração rosa cheio.",
+              "ico": "coracao-3"
+            },
+            {
+              "nome": "Pegando fogo",
+              "orig": "Hot Together · 4 de 4",
+              "cor": "#FF3E8A",
+              "texto": "Carinho às claras. As cenas íntimas dependem deste nível.",
+              "nota": "Coração em chamas.",
+              "ico": "coracao-4"
+            }
+          ]
+        },
+        {
+          "tipo": "duas",
+          "itens": [
+            {
+              "t": "O que aproxima",
+              "cor": "#4BE3A4",
+              "txt": "Passar tempo juntos, jogar com os dois, cumprimentar, dar a mão, beijo ou abraço, pagar comida ou bebida, responder mensagens, selfies, dormir ou sentar no sofá juntos, missões, roubos, esportes e saídas a dois. Algumas escolhas da história dão corações.",
+              "ico": "coracao-sobe"
+            },
+            {
+              "t": "O que afasta",
+              "cor": "#FF6B6B",
+              "txt": "Ignorar mensagens e ligações, ficar muito tempo separados, jogar só com um, recusar convites, dar bolo, falhar missão em dupla, atropelar o parceiro. Algumas escolhas da história tiram um coração.",
+              "ico": "coracao-desce"
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Como ver",
+              "txt": "Segure [DIREITA] para o Menu do Parceiro, ou abra a aba Jason & Lucia. O coração entre as fotos é o seu nível."
+            },
+            {
+              "t": "Jogue com os dois",
+              "txt": "Ficar só num personagem esfria a relação."
+            },
+            {
+              "t": "Sem término",
+              "txt": "Eles seguem parceiros: não tem separação nem outro romance. A GamesRadar diz que um perfil Irrecuperável pode impedir o romance de voltar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurado",
+      "aba": "Procurado",
+      "titulo": "Estrelas e calor",
+      "resumo": "A cor e o preenchimento das estrelas mostram o quanto a polícia sabe de você.",
+      "blocos": [
+        {
+          "tipo": "escala",
+          "itens": [
+            {
+              "nome": "Suspeito desconhecido",
+              "orig": "Suspect Unknown · contorno branco",
+              "cor": "#F4F0FF",
+              "vazado": true,
+              "texto": "O crime foi denunciado e a polícia está a caminho, mas não sabe que foi você.",
+              "nota": "Saia da área com calma.",
+              "ico": "estrela-1"
+            },
+            {
+              "nome": "Em perseguição",
+              "orig": "In Pursuit · branca cheia",
+              "cor": "#F4F0FF",
+              "texto": "Eles te veem e sabem quem você é. Estrela piscando quer dizer que você está despistando.",
+              "nota": "Saia do campo de visão.",
+              "ico": "estrela-2"
+            },
+            {
+              "nome": "Perderam de vista",
+              "orig": "Visual Lost · cinza cheia",
+              "cor": "#8E8AA8",
+              "texto": "Têm sua descrição, mas não te veem.",
+              "nota": "Melhor hora para fugir e limpar o calor.",
+              "ico": "estrela-3"
+            },
+            {
+              "nome": "Calor",
+              "orig": "Heat · vermelha cheia",
+              "cor": "#FF4D4D",
+              "texto": "Você despistou, mas a área está em alerta para alguém parecido com você. Aparece como zona vermelha no mapa.",
+              "nota": "Limpe os ícones de calor ou saia da zona.",
+              "ico": "estrela-4"
+            },
+            {
+              "nome": "Área em alerta",
+              "orig": "Area Alert · contorno vermelho",
+              "cor": "#FF4D4D",
+              "vazado": true,
+              "texto": "A área segue em alerta, mas você não bate mais com a descrição.",
+              "nota": "Não cometa outro crime ali e esconda armas longas.",
+              "ico": "estrela-5"
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Ícones de calor",
+          "sub": "Os ícones vermelhos embaixo das estrelas. Limpe todos para sumir."
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Aparência",
+              "texto": "Troque boné, óculos ou bandana, ou mude o cabelo. Máscara se põe antes do crime, não depois.",
+              "ico": "calor-aparencia"
+            },
+            {
+              "nome": "Roupa",
+              "texto": "Troque de roupa; dá para guardar até cinco roupas no porta-malas.",
+              "ico": "calor-roupa"
+            },
+            {
+              "nome": "Veículo",
+              "texto": "Largue o carro, ou despiste a polícia e pinte no Pay 'n' Spray.",
+              "ico": "calor-veiculo"
+            },
+            {
+              "nome": "Arma à mostra",
+              "texto": "Guarde a pistola com [LB]; arma longa vai para o porta-malas ou para o chão.",
+              "ico": "calor-arma"
+            },
+            {
+              "nome": "Parceiro",
+              "texto": "Viram vocês juntos. Separe pelo Menu do Parceiro (segure [DIREITA], depois [Y]).",
+              "ico": "calor-parceiro"
+            },
+            {
+              "nome": "Câmera",
+              "texto": "A gravação fica no próprio lugar: ache o gravador e apague.",
+              "ico": "calor-camera"
+            },
+            {
+              "nome": "Câmera na nuvem",
+              "texto": "Já subiu e não dá para destruir; comum em banco.",
+              "nota": "Saia e conte com a máscara e a troca de roupa.",
+              "ico": "calor-nuvem"
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Troque antes, largue o carro depois",
+              "txt": "Mude a aparência primeiro e só então abandone o veículo."
+            },
+            {
+              "t": "Te viram de novo?",
+              "txt": "Talvez precise limpar todos os ícones outra vez."
+            },
+            {
+              "t": "Fique na sua",
+              "txt": "O calor some sozinho com o tempo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buckme",
+      "aba": "BuckMe",
+      "titulo": "BuckMe (banco)",
+      "resumo": "Como subir o limite da conta, liberar pagamentos pendentes e não perder dinheiro.",
+      "blocos": [
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Conta corrente",
+              "sub": "Checking",
+              "texto": "Começa com limite de $15.000. Cada personagem tem a sua.",
+              "ico": "buckme"
+            },
+            {
+              "nome": "Pendente",
+              "sub": "Pending",
+              "texto": "Pagamento acima do limite fica pendente e não se perde. Gaste, ou passe dinheiro para a Poupança da Família.",
+              "ico": "pendente"
+            },
+            {
+              "nome": "Gastar ou guardar",
+              "texto": "Compras acima de $1.000 passam pelo BuckMe. Celular ([CIMA]) > BuckMe > \"Buck Yourself\" manda dinheiro para a Poupança da Família.",
+              "nota": "Só vai, não volta.",
+              "ico": "buckme"
+            },
+            {
+              "nome": "Poupança da Família",
+              "sub": "Family Savings",
+              "cor": "#4BE3A4",
+              "texto": "Dividida entre Jason e Lucia. Não dá para sacar, mas também não se perde. É ela que sobe o limite.",
+              "ico": "buckme"
+            },
+            {
+              "nome": "Dinheiro no bolso",
+              "cor": "#FF6B6B",
+              "texto": "Some se você morrer ou for preso.",
+              "nota": "Guarde no esconderijo.",
+              "ico": "carteira"
+            }
+          ]
+        },
+        {
+          "tipo": "degraus",
+          "titulo": "Como o limite sobe",
+          "itens": [
+            {
+              "valor": "$15 mil",
+              "txt": "Limite inicial"
+            },
+            {
+              "valor": "$100 mil",
+              "txt": "Com $10.000 guardados na Poupança"
+            },
+            {
+              "valor": "$500 mil",
+              "txt": "Com $100.000 guardados na Poupança"
+            },
+            {
+              "valor": "$2 milhões",
+              "txt": "Conta Premium, automática no capítulo 4"
+            }
+          ],
+          "nota": "A história também dá melhorias nos capítulos 2, 3 e 4."
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Pagamento sumiu?",
+              "txt": "Veja se a conta corrente bateu no limite: ele está pendente."
+            },
+            {
+              "t": "Não guarde demais",
+              "txt": "Deixe um saldo para usar no dia a dia."
+            },
+            {
+              "t": "Onde fica",
+              "txt": "[CIMA] abre o celular; o BuckMe é o B roxo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waink",
+      "aba": "WAiNK",
+      "titulo": "WAiNK",
+      "resumo": "O scanner do celular para veículos e pontos do mapa.",
+      "blocos": [
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Abrir",
+              "texto": "Segure [CIMA] para ir direto ao scanner. Um toque rápido abre o celular, onde o WAiNK é o ícone colorido de estrela.",
+              "ico": "waink"
+            },
+            {
+              "nome": "Escanear",
+              "texto": "Mire num veículo ou local marcado e segure [RB]. O cartão aparece embaixo à direita; aperte [RS] para trocar de página.",
+              "ico": "olho"
+            },
+            {
+              "nome": "Quando você ganha",
+              "texto": "Na missão do capítulo 1 \"Unwanted Attention\" (o Cal instala, no pátio da polícia de Hamlet). A Lucia usa na missão \"Moses\", do capítulo 2."
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "O cartão do veículo",
+          "sub": "Três páginas."
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "1. Proteção e preço",
+              "texto": "Acesso (aberto, trancado, Key Cloner), alarme, rastreador, valor de venda e custo para registrar.",
+              "nota": "Escaneie antes: o Moses não aceita carro rastreado no capítulo 2.",
+              "ico": "protecao"
+            },
+            {
+              "nome": "2. Mais detalhes",
+              "texto": "Tipo, época, lugares, espaço (caçamba ou porta-malas), estado da lataria e especialista (tipo de oficina).",
+              "ico": "detalhes"
+            },
+            {
+              "nome": "3. Números do veículo",
+              "texto": "Velocidade, aceleração, dirigibilidade no asfalto e fora de estrada, e resistência, cada um de 0 a 10.",
+              "nota": "Só depois de entrar e ligar o motor.",
+              "ico": "motor"
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Locais e coleções"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Locais do WAiNK",
+              "texto": "Pontos turísticos, curiosidades, esculturas, pichações No Flusher e afins. Perto de um, o controle vibra e toca um som; procure a estrela. Contagem confirmada: 31 pontos turísticos, 35 curiosidades, 23 esculturas.",
+              "ico": "pino-waink"
+            },
+            {
+              "nome": "\"You WAiNKer!\"",
+              "texto": "Quaisquer 100 locais liberam a conquista e contam para os 100%. Acompanhe em Progresso > Coleções > WAiNK Locations.",
+              "nota": "A Ahol Street Art usa o mesmo app, mas é outra coleção."
+            },
+            {
+              "nome": "Catálogo de veículos",
+              "texto": "277 modelos, e 200 contam para os 100%. Barcos e aeronaves contam; escaneamentos da história também.",
+              "ico": "carro"
+            },
+            {
+              "nome": "Wyman Wrecks",
+              "sub": "Ultimate Edition",
+              "texto": "Coleção de carros clássicos do Wyman: $50 por escaneamento.",
+              "ico": "waink"
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Ferramentas ligadas"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Key Cloner",
+              "sub": "Capítulo 3, Randy",
+              "texto": "Da missão \"Clonin' Keys, Makin' GS\". O gta.guide chama o arquivo de key_cloner_v1.6.9.",
+              "ico": "key-cloner"
+            },
+            {
+              "nome": "Wish List do Randy",
+              "texto": "Não é uma aba do WAiNK: aparece no mapa em Roubos / Encomendas de veículo.",
+              "ico": "pino-randy"
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Escaneie antes de roubar",
+              "txt": "Assim você já sabe rastreador, alarme e preço."
+            },
+            {
+              "t": "Já está dirigindo?",
+              "txt": "[BAIXO] mostra os números e o rastreador do veículo na tela."
+            },
+            {
+              "t": "Valores de venda",
+              "txt": "Aparecem a partir da missão do Moses, no capítulo 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carros",
+      "aba": "Carros rápidos",
+      "titulo": "Carros mais rápidos",
+      "resumo": "Velocidade de fábrica no cartão do jogo, de 0 a 10.",
+      "blocos": [
+        {
+          "tipo": "ranking",
+          "itens": [
+            {
+              "nome": "Truffade Thrax",
+              "valor": 8.7,
+              "sub": "Supercarro",
+              "nota": "Fonte: GameSpot e Gameta; a lista da Leonipedia de 21/11 deixa ele de fora."
+            },
+            {
+              "nome": "Progen Emerus",
+              "valor": 8.3,
+              "sub": "Supercarro, por código",
+              "nota": "Depois da história: complete todos os desafios de veículo e chame ele pelo menu de códigos. A sequência não foi publicada, e usar código desliga o salvamento e as conquistas."
+            },
+            {
+              "nome": "Pegassi Vitello",
+              "valor": 8.2,
+              "sub": "Supercarro",
+              "nota": "Aceleração 8.4."
+            },
+            {
+              "nome": "Bravado Gauntlet Hellfire",
+              "valor": 7.8,
+              "sub": "Muscle",
+              "nota": "O muscle mais rápido; empata com o supercarro Piccia Furia."
+            },
+            {
+              "nome": "Pfister Comet S2",
+              "valor": 7.7,
+              "sub": "Esportivo",
+              "nota": "O esportivo mais rápido."
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "O mais rápido de cada tipo"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Supercarros",
+              "Thrax 8.7 / Emerus 8.3"
+            ],
+            [
+              "Muscle",
+              "Gauntlet Hellfire 7.8"
+            ],
+            [
+              "Esportivos",
+              "Comet S2 7.7"
+            ],
+            [
+              "Motos",
+              "Nagasaki SFB 1000 7.1"
+            ],
+            [
+              "Sedãs",
+              "Albany V-STR 7.0"
+            ],
+            [
+              "Cupês",
+              "Benefactor Shutzen 6.7"
+            ],
+            [
+              "SUVs",
+              "Pegassi Toros 6.0"
+            ],
+            [
+              "Fora de estrada",
+              "'67 Dominator Buggy e '73 BF Injection 5.0"
+            ],
+            [
+              "Picapes",
+              "Karin Contender 4.5 (Vapid Riata 4.4, Bravado Bison 4.2)"
+            ],
+            [
+              "Vans",
+              "Karin Vivanite e Bravado Sojourn 4.5"
+            ]
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Espaço também conta",
+              "txt": "A caçamba da Bison leva 6 itens; o porta-malas de um Dominator, só 2."
+            },
+            {
+              "t": "Como ver os números",
+              "txt": "Pelo WAiNK ou ligando o motor."
+            },
+            {
+              "t": "Oficina sobe a nota",
+              "txt": "Com modificações, a velocidade passa de 9.0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "armas",
+      "aba": "Armas",
+      "titulo": "Melhores armas",
+      "resumo": "A melhor de cada tipo, pelos números sem modificação. Alternativas e discordâncias estão avisadas.",
+      "blocos": [
+        {
+          "tipo": "nota-barras",
+          "txt": "Os números aparecem nesta ordem: Dano / Precisão / Manejo / Alcance, de 0 a 10."
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Kalinga .50",
+              "sub": "Pistola · $3.100",
+              "cor": "#FF3E8A",
+              "barras": [
+                7.0,
+                4.0,
+                7.8,
+                5.0
+              ],
+              "texto": "A Fairview Kalinga .50 lidera o dano das pistolas, com 7 balas de .50 Magnum. Só nas lojas Ammu-Nation ampliadas. A GameSpot prefere a Girardi ES9 ($700, lojas comuns): precisão 5.2, manejo 8.4 e pente de 15.",
+              "nota": "A ES9 é a fácil para o dia a dia."
+            },
+            {
+              "nome": "Akulus",
+              "sub": "Revólver · $3.000",
+              "cor": "#FFB547",
+              "texto": "O Scorpio Akulus empata com a Kalinga em dano 7.0, com alcance 6.0, manejo 7.6, precisão 4.2 e 6 balas. Lojas ampliadas ou de caça. O par Hawk & Little Morgan, da Ultimate Edition, é um .44 \"dele e dela\": dano 5.7, a melhor precisão de revólver (5.4), alcance 6.0. Não é o que bate mais forte.",
+              "nota": "Ultimate: revólveres Morgan e ES9 (Jason) e K17 (Lucia) gravadas; só visual, não melhora números."
+            },
+            {
+              "nome": "VF5",
+              "sub": "Submetralhadora · $2.325",
+              "cor": "#6FB7FF",
+              "texto": "Toda submetralhadora tem dano 4.2, então o que decide é precisão e pente. A Vom Feuer VF5 tem a melhor precisão (5.0), 30 balas, manejo 6.7 e alcance 4.5. Lojas comuns. A Zhang Wu Type 9 tem o melhor manejo (7.8), mas só 10 balas.",
+              "nota": "Mesmo dano em todas."
+            },
+            {
+              "nome": "Drifter",
+              "sub": "Escopeta · $1.150",
+              "cor": "#FFD34D",
+              "texto": "Quatro espingardas de cano basculante dividem o maior dano (8.0), mas só levam 2 cartuchos: Shrewsbury Drifter ($1.150, lojas comuns ou de caça), Shrewsbury Hobo, e Longshot e Shortstraw da Mason & Keen. Para briga mais longa, a Goodwin Comshot 12 tem 7.7 com 7 cartuchos ($3.825, ampliada). A GameSpot prefere a Girardi AZ1200 (7.4, melhor precisão de escopeta, 4.5, semiautomática, $2.300). Um guia de roubos prefere a Super400 (7.4, 7 cartuchos, $2.825).",
+              "nota": "Discordam: dano contra tiros seguidos."
+            },
+            {
+              "nome": "ADB FRA",
+              "sub": "Fuzil de assalto · $2.900",
+              "cor": "#4BE3A4",
+              "barras": [
+                5.8,
+                5.0,
+                5.3,
+                6.9
+              ],
+              "texto": "O ADB FRA (também escrito AdB) lidera os automáticos, com 20 balas, em lojas comuns. A GameSpot prefere o Duke 556, mais fácil de controlar: dano 5.0, 30 balas, $1.450, lojas comuns ou de caça.",
+              "nota": "FRA pelos números, Duke 556 pelo controle."
+            },
+            {
+              "nome": "M306 TMR",
+              "sub": "Fuzil tático · $2.550",
+              "cor": "#B57BFF",
+              "barras": [
+                6.2,
+                7.8,
+                5.5,
+                7.5
+              ],
+              "texto": "O Hillinger M306 TMR lidera esta classe, com 20 balas, só em lojas ampliadas. A Dexerto diz que ele libera depois de tirar ouro em todos os estandes de tiro (só uma fonte). O Wortham W-14 é a opção mais barata de loja comum: dano 5.8, precisão 7.5, $1.400.",
+              "nota": "Tático é uma classe própria, não é fuzil de assalto."
+            },
+            {
+              "nome": "FF-50",
+              "sub": "Sniper · $3.975",
+              "cor": "#FF6B6B",
+              "texto": "O Fairview FF-50 lidera o dano de sniper (8.5), com precisão 7.0, alcance 7.5 e 5 balas. Só em lojas ampliadas. O FF-SR troca um pouco de dano (8.0) por 10 balas e precisão 7.5, a $2.950, também ampliada. A Beebom diz que um FF-SR modificado é a melhor arma do jogo. O Fortune & Son Laird 350 é o de precisão e o barato (precisão 8.0, $950).",
+              "nota": "FF-50 pelo dano, FF-SR pela munição."
+            },
+            {
+              "nome": "LMG 6",
+              "sub": "Metralhadora · sem preço de loja ainda",
+              "cor": "#FF6FA8",
+              "barras": [
+                6.8,
+                2.8,
+                2.8,
+                6.5
+              ],
+              "texto": "A Goodwin LMG 6 lidera as duas metralhadoras, com 100 balas, só em loja ampliada. Os guias ainda não publicaram o preço. A ADB M350 é a que dá para comprar: dano 6.5, 100 balas, $10.000, ampliada. As duas são difíceis de controlar.",
+              "nota": "A M350 tem preço confirmado."
+            },
+            {
+              "nome": "H-AT",
+              "sub": "Lançador · $16.000 (informado)",
+              "cor": "#6FB7FF",
+              "texto": "O Hauners H-AT tem o maior dano de todas as armas (9.6), alcance 8.0 e um foguete só. A Dexerto diz $16.000 em loja ampliada; trate como informado. O Deever Tech GLR40 empata com os outros lançadores em 9.2, mas leva 6 tiros; a Dexerto diz $15.500, e o GTABase diz que também dá para achar de graça. O Hillinger Boomer custa $12.000 por uma granada de 9.2.",
+              "nota": "Preço do H-AT vem de uma fonte só."
+            },
+            {
+              "nome": "Survival Knife",
+              "sub": "Corpo a corpo · $315",
+              "cor": "#FFD34D",
+              "texto": "Armas brancas não têm barras na loja e nenhum guia ranqueia. A Ammu-Nation vende nove. A Survival Knife é a melhor faca de loja, a $315. A Combat Knife custa $285 e o soco-inglês, $95. A Big Shots, em Hamlet, tem as nove. Coisas achadas na rua, como tacos, muitas vezes não dá para guardar.",
+              "nota": "Sem ranking oficial."
+            },
+            {
+              "nome": "Sticky Bomb",
+              "sub": "Arremessável · $185",
+              "cor": "#4BE3A4",
+              "texto": "O progresso conta quatro explosivos. Bomba adesiva custa $185 na Ammu-Nation e abre alguns cofres ou portas trancadas quando você não tem o código; mas chama atenção de quem está perto. Granada custa $140. Molotov e granada de luz não têm preço de loja: pegue pelo mundo. O Explosives Pack custa $1.500 e recarrega granadas e bombas adesivas.",
+              "nota": "Compre adesivas antes de um roubo."
+            }
+          ]
+        },
+        {
+          "tipo": "duas",
+          "itens": [
+            {
+              "t": "Onde comprar",
+              "cor": "#FFD34D",
+              "txt": "Armas mais avançadas costumam estar só nas Ammu-Nation ampliadas: Big Shots, Iron & Oak, Woodhatch, Prestige Firearms e Black Eagle. Lojas comuns, como a Chuck's Tackle & Shot em Key Lento, têm a lista do começo. O estoque pode aumentar depois que você compra mais armas."
+            },
+            {
+              "t": "O que você carrega",
+              "cor": "#6FB7FF",
+              "txt": "Duas armas curtas e duas longas. O resto fica num armário da Ammu-Nation ou no porta-malas. Acessórios mudam as barras. Colete custa $250 em todas as lojas conferidas."
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Variantes únicas",
+              "txt": "Arma com nome amarelo mantém o dano da original, mas pode mudar as outras barras e o pente. A Kalinga .50 do Gil é exclusiva da história e não vende em loja."
+            },
+            {
+              "t": "\"Melhor\" depende da fonte",
+              "txt": "Aqui vem primeiro a líder em dano ou números sem modificação, depois a alternativa da GameSpot ou de pente maior."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assaltos",
+      "aba": "Assalto a loja",
+      "titulo": "Assalto a loja",
+      "resumo": "Passo a passo para roubar loja sem sujar o perfil.",
+      "blocos": [
+        {
+          "tipo": "passos",
+          "itens": [
+            {
+              "nome": "Estude a loja",
+              "texto": "Veja o nível de segurança no mapa; se for alto, escolha uma mais fácil."
+            },
+            {
+              "nome": "Máscara antes de entrar",
+              "texto": "Coloque a máscara antes; troque de roupa depois.",
+              "ico": "cabide"
+            },
+            {
+              "nome": "Use o Foco",
+              "texto": "Aperte [LS] + [RS] para ver câmeras, o painel do alarme e funcionários nos fundos.",
+              "ico": "olho"
+            },
+            {
+              "nome": "Renda o caixa",
+              "texto": "Mire com [LT] e aperte [X].",
+              "ico": "arma"
+            },
+            {
+              "nome": "Sem sujeira",
+              "texto": "Ameaçar pode, violência não: não atire no caixa nem em civis.",
+              "ico": "perfil-profissional"
+            },
+            {
+              "nome": "Desligue o alarme",
+              "texto": "Desative o painel branco do alarme antes de ir para os fundos."
+            },
+            {
+              "nome": "Apague as câmeras",
+              "texto": "Ache o gravador; a gravação fica guardada na loja.",
+              "ico": "camera"
+            },
+            {
+              "nome": "Abra o cofre",
+              "texto": "Pegue o código com funcionários, bilhetes ou seguranças (pergunte, procure, ameace). O código muda a cada visita.",
+              "extra": {
+                "nome": "Snap Gun",
+                "sub": "Capítulo 3, com o Yasmani",
+                "texto": "Abre porta trancada sem barulho. Aperte [Y], ache o ponto rosa com o analógico esquerdo e segure [RT] até encher. Não desliga o alarme."
+              }
+            },
+            {
+              "nome": "Saia limpo",
+              "texto": "Leve o parceiro nas lojas maiores, tenha um carro de fuga e pegue todos os maços de dinheiro: só abrir o caixa não basta.",
+              "ico": "carro-fuga"
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Menu do Parceiro",
+              "txt": "Segure [DIREITA]."
+            },
+            {
+              "t": "Troque de roupa depois",
+              "txt": "Ajuda a limpar o calor."
+            },
+            {
+              "t": "Snap Gun é melhor que chute",
+              "txt": "Mas o alarme é com você."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naoletal",
+      "aba": "Sem matar",
+      "titulo": "Sem matar",
+      "resumo": "Para ficar Profissional: derrube, não mate.",
+      "blocos": [
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Marcador do tiro",
+              "sub": "Branco, amarelo, vermelho",
+              "cor": "#FFD34D",
+              "texto": "A mira diz o que o tiro fez. **Branco:** acertou e ele segue lutando. **Amarelo:** derrubado, no chão, vivo. **Vermelho:** morto ou ferido de morte. IGN e The Games Wiki dizem que quem cai sem morrer fica no chão. Não atire de novo: isso transforma o amarelo em morte.",
+              "nota": "Olhe a cor antes de atirar de novo."
+            },
+            {
+              "nome": "Foco de combate",
+              "sub": "Mire e aperte os dois analógicos",
+              "cor": "#B57BFF",
+              "texto": "Mirando, aperte [LS] e [RS] juntos para entrar no Foco. O tempo desacelera e a barra de Foco vai gastando. Pontos amarelos são braços e pernas: tiro na mão faz largar a arma, tiro na perna derruba. Pontos vermelhos são cabeça e coração, para matar. Dá para atirar nos membros sem Foco, mas os destaques ajudam. Libera no capítulo 1.",
+              "nota": "Amarelo para derrubar. Vermelho para matar.",
+              "ico": "olho"
+            },
+            {
+              "nome": "Coil Shocker",
+              "sub": "Arma de choque, vaga de pistola",
+              "cor": "#6FB7FF",
+              "texto": "O GTABase lista o Coil Shocker como arma de choque da Coil: dispara um projétil que atordoa, em vez de matar. A PC Gamer diz que ela pode aparecer na caixa da caçamba de picapes da polícia, como a Bravado Bison. Suba na caçamba e abra a caixa; essas picapes não têm alarme. Não é garantido. Outros lugares, como uma picape num escritório de banco e uma atividade de veículo atolado, por enquanto são só relatos.",
+              "nota": "Relato: o conteúdo muda de picape para picape."
+            },
+            {
+              "nome": "Agarrão furtivo",
+              "sub": "Nocaute silencioso",
+              "cor": "#4BE3A4",
+              "texto": "Agache com [B], chegue por trás, segure [RT] para agarrar e aperte [X] para o nocaute. Guarde a arma antes para não atirar sem querer. Esconda os corpos: aliados que veem alguém no chão ficam mais atentos. Fora de combate, o Foco contorna inimigos e mostra as ondas de barulho. A IGN também lembra de telhados e alçapões no teto em muitos complexos.",
+              "nota": "Confira o marcador: um guia diz que nem todo agarrão é sem matar.",
+              "ico": "arma"
+            },
+            {
+              "nome": "Mão e corpo a corpo",
+              "sub": "Tapa ou empurrão, não martelo",
+              "cor": "#FFB547",
+              "texto": "Fora de combate, [X] dá um tapa ou empurrão, que os guias tratam como sem matar. Repita, ou bata em alguém já irritado, e vira soco e chute. Não há escopeta de bala de borracha nas listas atuais. Martelo, taco de beisebol e soco-inglês são armas brancas comuns; não consta que sejam sem matar. O cassetete ($160 na Ammu-Nation) também está listado só como arma branca; dizer que ele não mata não foi confirmado.",
+              "nota": "Use o agarrão ou o tapa, não o martelo."
+            },
+            {
+              "nome": "Roubar, estapear, distrair",
+              "sub": "Pule o tiroteio",
+              "cor": "#FF3E8A",
+              "texto": "Para um roubo Profissional, a PowerPyx diz: ameace os funcionários sem machucar ninguém, destrua as fitas, desligue o alarme e saia antes da polícia. Se uma testemunha sacar o celular, chegue perto e aperte [X] para derrubar o telefone com um tapa; com várias testemunhas, alguém costuma conseguir ligar. A IGN diz que dá para assustar cão de ataque atirando no chão perto dele, ou distrair cão de guarda com petisco de pet do mercado ou da loja de conveniência. Acalmar, quando o botão aparecer, também encerra um confronto.",
+              "nota": "Com muita gente, alguém ainda consegue ligar."
+            }
+          ]
+        },
+        {
+          "tipo": "duas",
+          "itens": [
+            {
+              "t": "Puxa para Profissional",
+              "cor": "#FFD34D",
+              "txt": "Derrubar sem matar, furtividade, corpo a corpo silencioso e fugas limpas, segundo IGN, PowerPyx e Insider Gaming. Como Profissional ou Calejado, nocautes sem matar recarregam o Foco. Cada personagem tem o próprio perfil.",
+              "ico": "perfil-profissional"
+            },
+            {
+              "t": "Puxa para Violento ou Psicopata",
+              "cor": "#FF6B6B",
+              "txt": "Matar com tiro na cabeça puxa para Violento. Matar policial, civil ou animal puxa para Psicopata. Explosivos costumam levar a Violento e são difíceis de controlar. Atropelar pedestres pode levar a Violento ou Psicopata. Como Violento ou Psicopata, só tiro na cabeça recarrega o Foco. Psicopata não pode mais se render.",
+              "ico": "perfil-violento"
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Calejado tem polêmica",
+              "txt": "IGN e PowerPyx descrevem como força que ainda poupa vidas (tiro nos membros). Insider Gaming, Gameblog e PC Gamer descrevem como matar inimigos, mas não inocentes."
+            },
+            {
+              "t": "Zerar sem matar ninguém não dá",
+              "txt": "Segundo a IGN. Mas dá para matar o mínimo e ainda ficar Profissional. Deixe quem caiu em paz e evite explosivos e atropelar."
+            },
+            {
+              "t": "O calor sobe menos",
+              "txt": "A IGN diz que tiro em pneu e em partes que não matam sobe a procura mais devagar que tiro na cabeça ou no peito de um policial. Matar policial pode pular para três estrelas. Com uma estrela, a polícia costuma usar taser se você estiver desarmado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cem",
+      "aba": "100%",
+      "titulo": "Checklist dos 100%",
+      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
+      "resumo": "A lista aparece depois da história em Progresso > Estatísticas > 100%. Quase nada exige tudo: veja quanto precisa de cada coisa. Nada é perdível para os 100%.",
+      "blocos": [
+        {
+          "tipo": "titulo",
+          "txt": "História e tarefas"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "História",
+              "Terminar"
+            ],
+            [
+              "Tarefas opcionais",
+              "100"
+            ],
+            [
+              "Operações de gangue",
+              "39 de 39"
+            ],
+            [
+              "Trabalhos em banco",
+              "22 de 22 (14 pequenos, 8 grandes)"
+            ],
+            [
+              "Payday Loans",
+              "7 de 7"
+            ],
+            [
+              "Smash ’n’ Grab",
+              "34 de 35"
+            ],
+            [
+              "Assaltos a loja",
+              "50 de 91"
+            ],
+            [
+              "Cofres grandes de banco",
+              "8 de 8"
+            ],
+            [
+              "Drogas vendidas ao receptador",
+              "$100.000"
+            ],
+            [
+              "Joias vendidas",
+              "$100.000"
+            ],
+            [
+              "Notas marcadas vendidas",
+              "$250.000"
+            ],
+            [
+              "Carros vendidos",
+              "$200.000"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Exploração e atividades"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Conjuntos do Kenton",
+              "5 de 7"
+            ],
+            [
+              "Coleções de cartas",
+              "15 de 18"
+            ],
+            [
+              "WAiNK escaneados",
+              "100 de 108"
+            ],
+            [
+              "Descobertas subaquáticas",
+              "33 de 33"
+            ],
+            [
+              "Revistas, livros e HQs",
+              "30 de 34 (27 + 7 trocas de livro)"
+            ],
+            [
+              "Pontos de meditação",
+              "15 de 18"
+            ],
+            [
+              "Flamingos de cocaína",
+              "100 de 125"
+            ],
+            [
+              "Playlists únicas",
+              "2 de 2"
+            ],
+            [
+              "Estilos",
+              "70 de 79"
+            ],
+            [
+              "Corridas únicas",
+              "30 de 40"
+            ],
+            [
+              "Ouro nos desafios de corrida",
+              "10 de 13"
+            ],
+            [
+              "Ouro no estande de tiro",
+              "42 de 42"
+            ],
+            [
+              "Videogames",
+              "4 de 4"
+            ],
+            [
+              "Adversários de sinuca",
+              "5 de 7"
+            ],
+            [
+              "Minigolfe",
+              "2 de 3"
+            ],
+            [
+              "Cestas de basquete",
+              "90 de 100"
+            ],
+            [
+              "Corridas de drone",
+              "42 de 42"
+            ],
+            [
+              "Acrobacias",
+              "300 de 397"
+            ],
+            [
+              "Desafios",
+              "70 de 80"
+            ],
+            [
+              "Baralhos de alvo do Bret",
+              "15 de 15"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Descobertas"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Carros base escaneados",
+              "200 de 277"
+            ],
+            [
+              "Armas padrão achadas",
+              "50 de 66"
+            ],
+            [
+              "Animais estudados",
+              "100 de 255"
+            ]
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Flamingos",
+              "txt": "Só contam os de **bico preto e branco**. Os de bico amarelo e preto são enfeite."
+            },
+            {
+              "t": "Carros",
+              "txt": "Só os 277 modelos base contam. Os 280 “de destaque” não."
+            },
+            {
+              "t": "Basquete",
+              "txt": "São 90 cestas **diferentes**. Acertar 90 vezes na mesma não conta."
+            },
+            {
+              "t": "Golfe",
+              "txt": "Só o minigolfe conta (2 de 3). Os 2 campos normais não."
+            },
+            {
+              "t": "Videogames",
+              "txt": "Basta abrir cada jogo e sair. O troféu Stick Fiddler é que pede terminar um."
+            },
+            {
+              "t": "Meditação",
+              "txt": "Meditar no mesmo ponto com Jason e com Lucia conta 2."
+            },
+            {
+              "t": "Estande de tiro",
+              "txt": "Precisa pagar o passe de $5 em cada estande."
+            },
+            {
+              "t": "Animais",
+              "txt": "Basta estudar com o binóculo, sem caçar (menos nas missões do Bret)."
+            },
+            {
+              "t": "Estranhos e Malucos",
+              "txt": "Não têm linha própria: contam só como tarefas opcionais."
+            },
+            {
+              "t": "Perdeu algo de gangue ou banco?",
+              "txt": "Operações e bancos voltam depois de um tempo, então dá para pegar o que faltou."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "desafios",
+      "aba": "Desafios",
+      "titulo": "Desafios (80)",
+      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
+      "resumo": "8 categorias com 10 desafios cada, todos liberados desde o começo. Marque aqui o que já fez.",
+      "blocos": [
+        {
+          "tipo": "checks",
+          "id": "des-combate",
+          "titulo": "Combate",
+          "itens": [
+            {
+              "t": "Matança rápida",
+              "txt": "3 mortes em menos de 30 s."
+            },
+            {
+              "t": "Corpo a corpo",
+              "txt": "5 nocautes seguidos sem morrer."
+            },
+            {
+              "t": "Explosivo",
+              "txt": "3 mortes ou feridos com um explosivo só."
+            },
+            {
+              "t": "Tiros na cabeça",
+              "txt": "4 mortes com tiro na cabeça num uso do Foco de combate."
+            },
+            {
+              "t": "Tiro do carro",
+              "txt": "5 mortes atirando do carro em menos de 1 min, sem sair."
+            },
+            {
+              "t": "Atirador furtivo",
+              "txt": "7 mortes sem alertar ninguém com sniper de luneta, sem morrer nem ser preso."
+            },
+            {
+              "t": "Incendiário",
+              "txt": "5 mortos ou feridos por fogo em menos de 15 s."
+            },
+            {
+              "t": "Revólver na cabeça",
+              "txt": "6 tiros na cabeça com revólver, sem recarregar nem trocar de arma."
+            },
+            {
+              "t": "Sniper de longe",
+              "txt": "3 mortes em menos de 10 s a 300 pés (uns 90 m) de luneta."
+            },
+            {
+              "t": "Alto explosivo",
+              "txt": "8 mortos ou feridos por explosivo em menos de 20 s, sem levar dano."
+            }
+          ]
+        },
+        {
+          "tipo": "checks",
+          "id": "des-crime",
+          "titulo": "Crime",
+          "itens": [
+            {
+              "t": "Assalto a pedestre",
+              "txt": "Roubar 5 pedestres."
+            },
+            {
+              "t": "Assalto a loja",
+              "txt": "Roubar 3 lojas num dia, sem morrer nem ser preso."
+            },
+            {
+              "t": "Roubo de carro",
+              "txt": "Roubar 3 carros e levar ao Pay ’n’ Spray num dia, sem morrer nem ser preso."
+            },
+            {
+              "t": "Farra de assaltos",
+              "txt": "Tirar $500 de pedestres num dia."
+            },
+            {
+              "t": "Viatura roubada",
+              "txt": "Ficar 5 min procurado dentro de uma viatura roubada."
+            },
+            {
+              "t": "Armas da polícia",
+              "txt": "Pegar arma no porta-malas de 5 viaturas diferentes."
+            },
+            {
+              "t": "Farra nas lojas",
+              "txt": "Roubar 2 lojas em cada um dos 5 condados em menos de 20 min."
+            },
+            {
+              "t": "Guincho na viatura",
+              "txt": "Rebocar uma viatura com gente dentro por 1 milha sem parar."
+            },
+            {
+              "t": "Farra de carros",
+              "txt": "Registrar ou pintar carros roubados de 10 marcas em menos de 30 min."
+            },
+            {
+              "t": "Ladrão de carro profissional",
+              "txt": "Ganhar $100.000 vendendo carros roubados num dia."
+            }
+          ]
+        },
+        {
+          "tipo": "checks",
+          "id": "des-exploracao",
+          "titulo": "Exploração",
+          "itens": [
+            {
+              "t": "WAiNK",
+              "txt": "Escanear 4 pontos turísticos, curiosidades ou esculturas."
+            },
+            {
+              "t": "Arranha-céus",
+              "txt": "Chegar ao topo dos 5 prédios mais altos do Condado de Vice-Dale."
+            },
+            {
+              "t": "Cartas",
+              "txt": "Achar 3 cartas em cada um dos 5 condados."
+            },
+            {
+              "t": "Enciclopédia",
+              "txt": "Descobrir 100 entre animais, carros e armas."
+            },
+            {
+              "t": "Mergulho",
+              "txt": "Explorar 25 pontos subaquáticos."
+            },
+            {
+              "t": "Passeio de trem",
+              "txt": "1 milha de trem em cada um dos 5 condados num dia."
+            },
+            {
+              "t": "Tesouros do fundo",
+              "txt": "Achar 85 tesouros subaquáticos."
+            },
+            {
+              "t": "Naufrágios Black Hole",
+              "txt": "Achar os 11."
+            },
+            {
+              "t": "Pé na estrada",
+              "txt": "Passar por todas as cidades de Leonida num dia, saindo do carro só para abastecer."
+            },
+            {
+              "t": "Helipontos",
+              "txt": "Passar a até 100 pés (uns 30 m) sobre os 41 helipontos de Vice City e Vice Beach em menos de 10 min."
+            }
+          ]
+        },
+        {
+          "tipo": "checks",
+          "id": "des-fisico",
+          "titulo": "Físico",
+          "itens": [
+            {
+              "t": "Academia",
+              "txt": "Entrar em qualquer academia."
+            },
+            {
+              "t": "A pé",
+              "txt": "5 milhas a pé num dia."
+            },
+            {
+              "t": "Ciclista",
+              "txt": "15 milhas de bicicleta num dia."
+            },
+            {
+              "t": "Nadador",
+              "txt": "3 milhas nadando num dia."
+            },
+            {
+              "t": "Treino completo",
+              "txt": "Usar todo tipo de aparelho da academia num dia."
+            },
+            {
+              "t": "Força",
+              "txt": "Força nível 4 com Jason e Lucia juntos por 5 dias seguidos."
+            },
+            {
+              "t": "Cardio",
+              "txt": "Cardio nível 4 com os dois por 5 dias seguidos."
+            },
+            {
+              "t": "Corrida em Waning Sands",
+              "txt": "Do portão do píer Tip até Waning Sands a pé em menos de 13 min, sem levar dano."
+            },
+            {
+              "t": "Nado em Tequesta",
+              "txt": "De Tequesta Retreat até Starfish Island em menos de 15 min."
+            },
+            {
+              "t": "Pedal em Southwind",
+              "txt": "Da Williams Guest House (Graysn) ao Chicky’s Tiki Bar (Southwind) em menos de 22 min sem cair."
+            }
+          ]
+        },
+        {
+          "tipo": "checks",
+          "id": "des-compras",
+          "titulo": "Compras",
+          "itens": [
+            {
+              "t": "Oficina",
+              "txt": "5 modificações numa oficina de tunagem."
+            },
+            {
+              "t": "Mercado",
+              "txt": "Gastar mais de $250 em conveniência ou adega num dia."
+            },
+            {
+              "t": "Bem armado",
+              "txt": "Comprar 3 pistolas e 3 armas longas na Ammu-Nation."
+            },
+            {
+              "t": "Bem cuidado",
+              "txt": "Gastar mais de $1.000 em barbearia ou salão."
+            },
+            {
+              "t": "Armas estilosas",
+              "txt": "Melhorias visuais em 5 pistolas e 5 armas longas."
+            },
+            {
+              "t": "Bem vestido",
+              "txt": "Gastar mais de $5.000 em roupa."
+            },
+            {
+              "t": "Carro sob medida",
+              "txt": "Gastar mais de $20.000 numa visita só à oficina."
+            },
+            {
+              "t": "Arsenal",
+              "txt": "Gastar mais de $50.000 na Ammu-Nation."
+            },
+            {
+              "t": "Tunador sério",
+              "txt": "Gastar mais de $125.000 em oficinas."
+            },
+            {
+              "t": "Pé-de-meia",
+              "txt": "Ter $1.500.000 na conta corrente do BuckMe."
+            }
+          ]
+        },
+        {
+          "tipo": "checks",
+          "id": "des-esportes",
+          "titulo": "Esportes",
+          "itens": [
+            {
+              "t": "Basquete iniciante",
+              "txt": "Acertar em 3 cestas diferentes num dia."
+            },
+            {
+              "t": "Golfe iniciante",
+              "txt": "18 buracos no King Gator ou Frontier em menos de 30 min, 3 abaixo do par ou melhor."
+            },
+            {
+              "t": "Sequência no basquete",
+              "txt": "10 cestas seguidas em menos de 2 min."
+            },
+            {
+              "t": "Sequência na sinuca",
+              "txt": "Ganhar sinuca em 3 lugares diferentes num dia sem perder nem desistir."
+            },
+            {
+              "t": "Basquete pelo mapa",
+              "txt": "Fazer cesta em todos os condados."
+            },
+            {
+              "t": "Golfe profissional",
+              "txt": "18 buracos no King Gator e no Frontier no mesmo dia, no par ou melhor."
+            },
+            {
+              "t": "Tabela tripla",
+              "txt": "Bater a branca em 3 tabelas antes de encaçapar."
+            },
+            {
+              "t": "Basquete profissional",
+              "txt": "Acertar nas 100 cestas de Leonida."
+            },
+            {
+              "t": "Bola 8 na saída",
+              "txt": "Ganhar encaçapando a bola 8 na tacada de saída."
+            },
+            {
+              "t": "Dois hole in one",
+              "txt": "Dois hole in one seguidos na mesma partida no King Gator ou Frontier."
+            }
+          ]
+        },
+        {
+          "tipo": "checks",
+          "id": "des-sobrevivência",
+          "titulo": "Sobrevivência",
+          "itens": [
+            {
+              "t": "Jacarés",
+              "txt": "Matar 3 jacarés selvagens."
+            },
+            {
+              "t": "Peixe grande",
+              "txt": "Pescar um peixe de 20 libras (uns 9 kg) ou mais."
+            },
+            {
+              "t": "Atirador",
+              "txt": "Ganhar medalha nos dois estandes de tiro no mesmo dia."
+            },
+            {
+              "t": "Pesca do dia",
+              "txt": "Pescar 3 peixes com cada tipo de isca num dia."
+            },
+            {
+              "t": "Zoólogo",
+              "txt": "Estudar 20 espécies."
+            },
+            {
+              "t": "Pescador",
+              "txt": "Pescar 4 espécies em menos de 6 min."
+            },
+            {
+              "t": "Atirador profissional",
+              "txt": "Ouro no desafio Mestre em 3 provas seguidas do estande, sem falhar nem desistir."
+            },
+            {
+              "t": "Caçada",
+              "txt": "Matar javali, cascavel e pantera em menos de 15 min sem levar dano."
+            },
+            {
+              "t": "Pescador profissional",
+              "txt": "Pescar todas as espécies."
+            },
+            {
+              "t": "Caçador lendário",
+              "txt": "Matar os 8 animais únicos."
+            }
+          ]
+        },
+        {
+          "tipo": "checks",
+          "id": "des-veiculos",
+          "titulo": "Veículos",
+          "itens": [
+            {
+              "t": "Descoberta",
+              "txt": "Examinar ou descobrir 6 veículos."
+            },
+            {
+              "t": "Empinada",
+              "txt": "Empinar a moto por 0,25 milha."
+            },
+            {
+              "t": "Sequência de vitórias",
+              "txt": "1º lugar em 3 corridas usando um muscle, um esportivo e um superesportivo."
+            },
+            {
+              "t": "Acelerado",
+              "txt": "Mais de 100 mph (160 km/h) por 2 min."
+            },
+            {
+              "t": "Salto na ponte",
+              "txt": "Pular mais de 100 pés sobre uma ponte levadiça 3 vezes sem sair do carro."
+            },
+            {
+              "t": "Velocidade máxima",
+              "txt": "175 mph (280 km/h) em carro, caminhão ou moto."
+            },
+            {
+              "t": "Pouso no trem",
+              "txt": "Pousar um avião num trem andando sem destruir."
+            },
+            {
+              "t": "Salto no Oceanário",
+              "txt": "Saltar de 0,5 milha ou mais e cair de paraquedas no tanque da orca ou dos golfinhos sem morrer."
+            },
+            {
+              "t": "Rali",
+              "txt": "3 vitórias seguidas num dia: Thrillbilly Mud Club, Gellhorn Raceway e Boone Speedway, sem desistir nem reiniciar."
+            },
+            {
+              "t": "Salto no trem",
+              "txt": "Pular 75 pés ou mais de moto em cima de um trem andando, 2 vezes em 20 min."
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Onde ver",
+              "txt": "Progresso > Desafios no jogo."
+            },
+            {
+              "t": "Marcar aqui",
+              "txt": "O que você marca nesta aba fica só neste aparelho e não mexe no progresso do mapa."
+            },
+            {
+              "t": "Quantos precisa",
+              "txt": "50 dão o troféu One Last Thing; 70 entram nos 100%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "perder",
+      "aba": "Dá para perder",
+      "titulo": "O que dá para perder",
+      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
+      "resumo": "Nenhum troféu é perdível e os 100% também não. Mas algumas coisas só aparecem numa janela da história. Se você quer ver tudo, fica de olho nestas.",
+      "blocos": [
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Rum e lambreta da Shirley",
+              "sub": "Capítulo 1",
+              "texto": "Get Shirley’s Rum e Steal the Scooter só existem no capítulo 1."
+            },
+            {
+              "nome": "Corrida contra o Yago",
+              "sub": "Capítulo 3, com prazo",
+              "texto": "Race Against Yago tem tempo para acontecer. Se demorar, some."
+            },
+            {
+              "nome": "Buscar a Shayna",
+              "sub": "Capítulo 4, só Lucia, com prazo",
+              "texto": "Pick Up Shayna é opcional e pode passar."
+            },
+            {
+              "nome": "Roupas da Lucia",
+              "sub": "Antes da soltura dela",
+              "texto": "A tarefa opcional de pegar as roupas da Lucia só vale antes de ela sair. Não atrapalha os 100%."
+            },
+            {
+              "nome": "Murais 1010",
+              "sub": "5 murais",
+              "texto": "O PowerPyx marca os 5 murais como perdíveis. Não entram no checklist dos 100%."
+            },
+            {
+              "nome": "Meditação na casa do Jason",
+              "sub": "Capítulo 1",
+              "texto": "O ponto da casa do Jason no começo do jogo. Você precisa de 15 de 18, então sobra margem."
+            },
+            {
+              "nome": "Adversária da Delights",
+              "sub": "Até o fim do capítulo 2",
+              "texto": "Se não vencer a sinuca na Delights Cabaret, ela volta quando o clube reabre mais tarde."
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Sem repetir missão",
+              "txt": "Não existe repetir missão nem medalha de missão. Depois da história o mundo continua aberto."
+            },
+            {
+              "t": "Save",
+              "txt": "15 espaços manuais e 1 automático. Vale guardar um save antes de cada capítulo novo."
+            },
+            {
+              "t": "Códigos de trapaça",
+              "txt": "Desligam troféus e o save."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estranhos",
+      "aba": "Estranhos e Malucos",
+      "titulo": "Estranhos e Malucos",
+      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
+      "resumo": "As missões paralelas. O troféu pede 8 linhas completas, mas só contam estas: Dr. Merle, Freddie, Kirk, Kyle, Alvan, Yago, Papa Audacity e Pilot Pete.",
+      "blocos": [
+        {
+          "tipo": "titulo",
+          "txt": "Qualquer capítulo"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Dr. Merle ★",
+              "sub": "1 missão",
+              "texto": "The Final Flush (No Flushers)."
+            },
+            {
+              "nome": "Freddie ★",
+              "sub": "1 missão",
+              "texto": "Retest Freddie’s Defenses."
+            },
+            {
+              "nome": "Dodos Rising",
+              "sub": "4 missões",
+              "texto": "Chimpanzés, orca, área de fracking e o contato dos Dodos."
+            },
+            {
+              "nome": "Scarlet",
+              "sub": "1 missão",
+              "texto": "Scarlet Sun."
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Capítulo 1"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Shirley",
+              "sub": "2 missões, perdíveis",
+              "texto": "Rum e lambreta. Só no capítulo 1."
+            },
+            {
+              "nome": "Kenton",
+              "sub": "3 missões",
+              "texto": "Mergulhos e Maritime Dispute (essa começa no capítulo 3). Troféu This Was No Boat Accident."
+            },
+            {
+              "nome": "Cal",
+              "sub": "1 missão",
+              "texto": "Catch a Bigger Fish. Vencer o Cal na pesca dá o troféu Baited My Tackle."
+            },
+            {
+              "nome": "Kirk ★",
+              "sub": "3 missões",
+              "texto": "Skunk Ape e Mr. Mangrove só à noite."
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Capítulo 2"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Kyle ★",
+              "sub": "3 missões",
+              "texto": "Fazenda McKittrick, químicos e Buddy?."
+            },
+            {
+              "nome": "Alvan ★",
+              "sub": "2 missões",
+              "texto": "Turistas sumidos de Gellhorn."
+            },
+            {
+              "nome": "Moses",
+              "sub": "2 missões",
+              "texto": "Roubar carros e o presente do Moses."
+            },
+            {
+              "nome": "Bret Vogel",
+              "sub": "1 missão + baralhos de alvo",
+              "texto": "Veteran Hunted, só Jason. Os 15 baralhos de alvo entram nos 100%."
+            },
+            {
+              "nome": "Billy",
+              "sub": "5 missões",
+              "texto": "Abre o Thrillbilly Mud Club. A última dá o troféu The Lone Rider."
+            },
+            {
+              "nome": "Wyman",
+              "sub": "Edição Ultimate",
+              "texto": "Achar os carros do Wyman (as peças estão no mapa)."
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Capítulo 3"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Yago ★",
+              "sub": "4 missões",
+              "texto": "Bumper to Bumper e Brother to Brother só Jason. Race Against Yago tem prazo."
+            },
+            {
+              "nome": "Andy",
+              "sub": "5 missões, só Lucia",
+              "texto": "Linha da Cellerica. A última dá Road to Rehabilitation."
+            },
+            {
+              "nome": "Yasmani",
+              "sub": "7 missões",
+              "texto": "Joalherias, caixas eletrônicos e bancos (algumas dá para pular)."
+            },
+            {
+              "nome": "Randy",
+              "sub": "5 missões",
+              "texto": "Delivery Day dá o troféu Supply & Demand."
+            },
+            {
+              "nome": "Tyrone",
+              "sub": "2 missões",
+              "texto": "Kitty Litter e Spin On This (troféu Spin On This!)."
+            },
+            {
+              "nome": "Papa Audacity ★",
+              "sub": "6 missões",
+              "texto": "Acrobacias e a baleia."
+            }
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Capítulo 4"
+        },
+        {
+          "tipo": "linhas",
+          "itens": [
+            {
+              "nome": "Eddie Acosta",
+              "sub": "1 missão",
+              "texto": "A festa do Eddie."
+            },
+            {
+              "nome": "Pilot Pete ★",
+              "sub": "5 missões, só Jason",
+              "texto": "The Last Mile e as entregas do Pete."
+            },
+            {
+              "nome": "Shayna",
+              "sub": "1 missão, só Lucia, com prazo",
+              "texto": "Buscar a Shayna."
+            }
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "★",
+              "txt": "Marca as 8 linhas que contam para o troféu Strangers & Freaks."
+            },
+            {
+              "t": "Demora",
+              "txt": "O próximo passo de uma linha pode levar semanas no relógio do jogo e passar de capítulo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atividades",
+      "aba": "Atividades",
+      "titulo": "Dicas de atividades",
+      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
+      "resumo": "O que precisa e como ganhar nas corridas, drones, sinuca, golfe e videogames.",
+      "blocos": [
+        {
+          "tipo": "titulo",
+          "txt": "Desafios de corrida (ouro)",
+          "sub": "13 no total; 10 ouros entram nos 100%."
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Moto de asfalto",
+              "txt": "Nagasaki SFB 1000 com nitro da Two Wheel Fury (aparece na rua em Ocean Beach)."
+            },
+            {
+              "t": "Moto de terra",
+              "txt": "Maibatsu Sanchez com nitro da Dirt Merchants (Port Gellhorn)."
+            },
+            {
+              "t": "Mais difícil",
+              "txt": "Gellhorn Raceway (volta abaixo de 3:15) dá para pular."
+            }
+          ]
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Ambrosia Raceway",
+              "Uma volta abaixo de 15 s (a SFB sem tunar faz 11-12 s)"
+            ],
+            [
+              "Hamlet BMX",
+              "3.000 pontos no ar: anéis rosa primeiro, depois rampas da largada"
+            ],
+            [
+              "Boone Speedway",
+              "Use os buggies parados do lado de fora; a 2ª volta é mais fácil"
+            ],
+            [
+              "Gellhorn Raceway",
+              "Volta abaixo de 3:15 com tudo tunado e nitro"
+            ],
+            [
+              "Gellhorn Dragway",
+              "12 s: SFB com kit “Racing Build – Elite” e nitro"
+            ],
+            [
+              "Kalaga (bicicleta)",
+              "Segure acelerar, aperte A sem parar e não caia"
+            ],
+            [
+              "Mud Club Air Time",
+              "1.600 pontos em 30 s: mortais com a Sanchez na rampa do meio"
+            ],
+            [
+              "Mud Club Drag",
+              "Nitro na largada, fique no caminho de terra do meio"
+            ],
+            [
+              "Mud Club Hill Climb",
+              "Topo em 20 s (uns 17 s com nitro)"
+            ],
+            [
+              "Mud Club Dirt Track",
+              "Corrida em 2:45 sem bater"
+            ],
+            [
+              "Mud Club Oval",
+              "Uma volta em 20 s com a Sanchez tunada"
+            ],
+            [
+              "Mud Club Swamp Run",
+              "Chegar em 1º a pé: derrube o líder"
+            ],
+            [
+              "Waning Sands Motocross",
+              "3.000 pontos: anéis rosa e giros completos (+400)"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Corridas de drone (Top Fun)",
+          "sub": "14 lugares com 3 corridas. Bata o tempo das 2 primeiras para liberar a 3ª (que só precisa terminar). 1 por lugar dá o troféu; as 42 entram nos 100%."
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Hamlet",
+              "Deep Roots 1:31 · Power Station South 1:26 · North 2:04"
+            ],
+            [
+              "Watson Bay",
+              "RC Raceway 1:27 · Watson Bay 1:34 · Animal Park 1:17"
+            ],
+            [
+              "Capri",
+              "Estação 1:50 · Ravella Drive 1:51 · Capri Lake 2:01"
+            ],
+            [
+              "Buckskin Swamp",
+              "Kowaachobee 1:24 · Swampy Sal’s 1:40 · Camp Moonflower 1:48"
+            ],
+            [
+              "Balsero",
+              "Navitrak 1:29 · Apollo 1:27 · Tisha-Wocka 1:08"
+            ],
+            [
+              "Downtown",
+              "Museu 1:47 · Shoreline Market 2:01 · Zoológico 1:30"
+            ],
+            [
+              "Dalton Island",
+              "Avarice 1:53 · The Jamaica 1:16 · Ivory Towers 1:42 (só de barco ou avião)"
+            ],
+            [
+              "Vice Beach",
+              "Leaf Links 1:30 · Vice Regal 1:41 · St. Vitus 2:00"
+            ],
+            [
+              "Waning Sands",
+              "Hot Skidz 1:39 · Thundergolf 1:57 · Evergreen Mall 1:52"
+            ],
+            [
+              "Ambrosia",
+              "O’Malley Marina 2:03 · Allied Crystal 2:02 · Waste Transfer 1:55"
+            ],
+            [
+              "Port Gellhorn",
+              "Manifest Canyon 1:28 · Red Apple 1:12 · Port Gellhorn 1:39"
+            ],
+            [
+              "Draper Island",
+              "Terminal 1:49 · Refinaria Leste 1:44 · Oeste 1:51"
+            ],
+            [
+              "Moreau Sawmill",
+              "Mina abandonada 1:03 · Adler Creek 1:21 · Macalister 0:59"
+            ],
+            [
+              "Millport",
+              "Millport 1:31 · Rushwood 2:08 · Tallaloko 2:05"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Sinuca",
+          "sub": "7 adversários em 17 mesas; 5 vitórias entram nos 100%."
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "The Rusty Anchor",
+              "Key Lento (nem sempre está lá: volte depois)"
+            ],
+            [
+              "Skeeter’s",
+              "Hamlet"
+            ],
+            [
+              "Zotico’s",
+              "Balsero, Vice City"
+            ],
+            [
+              "The Thirsty Wolf",
+              "Belville"
+            ],
+            [
+              "Jacob’s Tavern",
+              "Milport, ao lado do Pay ’n’ Spray"
+            ],
+            [
+              "Delights Cabaret",
+              "Port Gellhorn (volta depois do capítulo 2)"
+            ],
+            [
+              "Kowaachobee Cafe & Bar",
+              "Buckskin Swamp"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Golfe"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Minigolfe",
+              "King Gator (Buckskin Swamp), Frontier (Waning Sands) e Dino Golf (Frogswater). 2 de 3 nos 100%"
+            ],
+            [
+              "Golfe normal",
+              "Leaf Links (Vice Beach) e Mount Hailes (Waning Sands). Não contam"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Corridas únicas",
+          "sub": "40 lugares; 20 vitórias dão o troféu, 30 entram nos 100%. Cada corrida cobra inscrição e aluguel, mas ganhar dá lucro."
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Hit ’N Run VC",
+              "Vice City, depois de Dealer’s Choice (cap. 3)"
+            ],
+            [
+              "Animal Crackers",
+              "Lummox e Mariana"
+            ],
+            [
+              "Gellhorn Raceway",
+              "Faça a Introdução primeiro"
+            ],
+            [
+              "Boone Speedway",
+              "Eliminação, Hamlet"
+            ],
+            [
+              "Ambrosia Raceway",
+              "Demolição"
+            ],
+            [
+              "Thrillbilly Mud Club",
+              "Abre com o Billy no capítulo 2"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Videogames"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "Tenebrae Lux, Street Trash III e Time Jackers Rewind",
+              "No JoySystem da TV de casa (fora do capítulo 2)"
+            ],
+            [
+              "Bang For Your Buck",
+              "Fliperamas pelo mapa (ex.: na frente da Bargain World em Port Gellhorn)"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Operações de gangue",
+          "sub": "39 no total; roubar 1 de cada uma das 9 gangues dá o troféu Pest Control. Pegue todos os itens-chave (armas únicas, relógios, cofre) para contar. Os códigos de cada lugar estão na aba Códigos."
+        }
+      ]
+    },
+    {
+      "id": "trofeus",
+      "aba": "Troféus",
+      "titulo": "Troféus (55)",
+      "credito": "Dados do PowerPyx (guias de 18/11/2026), traduzidos e resumidos.",
+      "resumo": "1 platina, 2 ouros, 6 pratas e 46 bronzes, todos offline. Uns 200 h para a platina; o mais difícil é o 100%.",
+      "blocos": [
+        {
+          "tipo": "checks",
+          "id": "trofeus",
+          "titulo": "Troféus",
+          "itens": [
+            {
+              "t": "Vice Got a Price! (Platina).",
+              "txt": "Todos os outros troféus."
+            },
+            {
+              "t": "Just Like Paradise (Bronze).",
+              "txt": "Gone Fishing, a 1ª missão."
+            },
+            {
+              "t": "Paradise Lost (Bronze).",
+              "txt": "Terminar o capítulo 1."
+            },
+            {
+              "t": "Ti*s Ass Drug Money (Bronze).",
+              "txt": "Terminar o capítulo 2."
+            },
+            {
+              "t": "Vice City, Baby! (Bronze).",
+              "txt": "Terminar o capítulo 3."
+            },
+            {
+              "t": "Top Of The World, Ma (Bronze).",
+              "txt": "Terminar o capítulo 4."
+            },
+            {
+              "t": "You Gotta Know When to Get Off (Ouro).",
+              "txt": "Missão final."
+            },
+            {
+              "t": "Trust (Bronze).",
+              "txt": "Breakfast Run."
+            },
+            {
+              "t": "Break the Bank (Bronze).",
+              "txt": "The Cartel Heist."
+            },
+            {
+              "t": "Family Matters (Bronze).",
+              "txt": "Child’s Play."
+            },
+            {
+              "t": "DWNFALL (Bronze).",
+              "txt": "Headliners."
+            },
+            {
+              "t": "Hi-Jacked (Bronze).",
+              "txt": "VCIA Takedown."
+            },
+            {
+              "t": "Snow Storm (Bronze).",
+              "txt": "Operation Savage Glory."
+            },
+            {
+              "t": "A Long Road (Ouro).",
+              "txt": "100% (ver aba 100%)."
+            },
+            {
+              "t": "Cunning Stunts (Prata).",
+              "txt": "250 de 397 acrobacias."
+            },
+            {
+              "t": "Master of None (Bronze).",
+              "txt": "Testar os 9 tipos de atividade."
+            },
+            {
+              "t": "The Shootist (Prata).",
+              "txt": "Ouro em todos os desafios do estande de tiro."
+            },
+            {
+              "t": "Top Fun (Bronze).",
+              "txt": "Ganhar uma corrida de drone em cada um dos 14 lugares."
+            },
+            {
+              "t": "Earn Cash, Not Kudos (Bronze).",
+              "txt": "Vencer 20 corridas diferentes."
+            },
+            {
+              "t": "Baited My Tackle (Bronze).",
+              "txt": "Vencer o Cal na pesca."
+            },
+            {
+              "t": "Stick Fiddler (Bronze).",
+              "txt": "Terminar todas as fases de um videogame."
+            },
+            {
+              "t": "Road to Rehabilitation (Bronze).",
+              "txt": "Última missão do Andy."
+            },
+            {
+              "t": "This Was No Boat Accident (Bronze).",
+              "txt": "Maritime Dispute (Kenton)."
+            },
+            {
+              "t": "The Lone Rider (Bronze).",
+              "txt": "Última missão do Billy."
+            },
+            {
+              "t": "Strangers & Freaks (Prata).",
+              "txt": "8 linhas de Estranhos e Malucos (ver a aba)."
+            },
+            {
+              "t": "Supply & Demand (Bronze).",
+              "txt": "Delivery Day (Randy)."
+            },
+            {
+              "t": "Spin On This! (Bronze).",
+              "txt": "Spin On This (Tyrone)."
+            },
+            {
+              "t": "Positive Mental Attitude (Bronze).",
+              "txt": "Meditar nos 18 pontos."
+            },
+            {
+              "t": "Fair Game (Bronze).",
+              "txt": "Caçar um animal único para o Bret."
+            },
+            {
+              "t": "Don’t Touch My Deck (Prata).",
+              "txt": "Completar 3 coleções de cartas."
+            },
+            {
+              "t": "You WAiNKer! (Prata).",
+              "txt": "Escanear 100 lugares no WAiNK."
+            },
+            {
+              "t": "One Last Thing (Bronze).",
+              "txt": "50 de 80 desafios."
+            },
+            {
+              "t": "Hot Together (Bronze).",
+              "txt": "Fugir de 4 estrelas com o parceiro."
+            },
+            {
+              "t": "Retail Therapy (Bronze).",
+              "txt": "Roubar 3 lojas seguidas com o parceiro sem perder as estrelas."
+            },
+            {
+              "t": "Whip It Good (Bronze).",
+              "txt": "Descobrir 100 veículos."
+            },
+            {
+              "t": "Gunslinger (Bronze).",
+              "txt": "Derrubar 5 inimigos num uso do Foco de combate."
+            },
+            {
+              "t": "Catch Me If You Can (Bronze).",
+              "txt": "Roubar um avião de passageiros no VCIA e voar 1 km."
+            },
+            {
+              "t": "Challenging Tank (Bronze).",
+              "txt": "Roubar um tanque e atirar em inimigos."
+            },
+            {
+              "t": "Sneakthief (Bronze).",
+              "txt": "Roubar uma joalheria sem ser visto."
+            },
+            {
+              "t": "Maximum Withdrawal (Prata).",
+              "txt": "Roubar 5 cofres de banco e fugir."
+            },
+            {
+              "t": "A Classic Blitz Play (Bronze).",
+              "txt": "Roubar um carro-forte e fugir."
+            },
+            {
+              "t": "The Goodtime State (Bronze).",
+              "txt": "Tirar toda a névoa do mapa."
+            },
+            {
+              "t": "Pest Control (Bronze).",
+              "txt": "Roubar 1 operação de cada uma das 9 gangues."
+            },
+            {
+              "t": "In The Beginning… (Bronze).",
+              "txt": "Tomar um Apple Martini em pé no balcão do Ocean View Rooftop Bar."
+            },
+            {
+              "t": "Capital Offense (Bronze).",
+              "txt": "Atravessar a vitrine de uma concessionária com o Banshee azul."
+            },
+            {
+              "t": "Let’s Go Bowling (Bronze).",
+              "txt": "Pegar 3 itens-chave no Kingpin Bowling e fugir da polícia."
+            },
+            {
+              "t": "Personal Best (Bronze).",
+              "txt": "Força máxima com Jason e Lucia ao mesmo tempo."
+            },
+            {
+              "t": "Actions Speak Louder (Bronze).",
+              "txt": "500 ações que mexem no perfil criminoso."
+            },
+            {
+              "t": "Bad Luck, I Guess (Bronze).",
+              "txt": "Roubar de novo a Payday Loans de Vice City com a Lucia e fugir a pé."
+            },
+            {
+              "t": "The Truth Is Out There (Bronze).",
+              "txt": "Ver o OVNI sozinho, à noite, depois das 2h (é sorte)."
+            },
+            {
+              "t": "Ten Pin (Bronze).",
+              "txt": "Derrubar 10 pedestres da bicicleta em 60 s."
+            },
+            {
+              "t": "Dime on the Dollar (Bronze).",
+              "txt": "Entregar $250.000 em notas marcadas a receptadores."
+            },
+            {
+              "t": "Treat Yo Self (Bronze).",
+              "txt": "Gastar $100.000 em lojas."
+            },
+            {
+              "t": "Little Boxes (Bronze).",
+              "txt": "Comprar as 8 garagens ($160.000 no total)."
+            },
+            {
+              "t": "On the Spot (Bronze).",
+              "txt": "Registrar 10 veículos pelo app Scooter Bros."
+            }
+          ],
+          "nota": "O que você marca fica só neste aparelho."
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Caminho sugerido",
+              "txt": "História + missões opcionais (60-80 h), depois o checklist dos 100% e 70 desafios (uns 100 h), depois Estranhos e Malucos e o que faltou (10 h)."
+            },
+            {
+              "t": "Nada é perdível",
+              "txt": "Nenhum troféu pode ser perdido, e não precisa de 2ª zerada."
+            },
+            {
+              "t": "Trapaça",
+              "txt": "Códigos de trapaça desligam troféus e o save."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codigos",
+      "aba": "Códigos",
+      "titulo": "Códigos de portas e cofres",
+      "credito": "Códigos juntados de PowerPyx, GTABase, GameRant, Dexerto e GTA Vice Guides. Quando os sites discordam, está avisado.",
+      "resumo": "Senhas de cofres, portas e computadores achadas pelos jogadores. Os locais com código no mapa também mostram o código no cartão, e dá para buscar por “código”.",
+      "blocos": [
+        {
+          "tipo": "titulo",
+          "txt": "Missões da história"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "0420",
+              "Laboratório Moonstone"
+            ],
+            [
+              "7700",
+              "Depósito do Brian"
+            ],
+            [
+              "2727",
+              "Galpão do Moses"
+            ],
+            [
+              "2008",
+              "Escritório da Delights"
+            ],
+            [
+              "1680 · 6815 · 0104",
+              "Joalherias do Yasmani"
+            ],
+            [
+              "2404",
+              "Garagem do Raul"
+            ],
+            [
+              "1999",
+              "Kitty Litter de Balsero"
+            ],
+            [
+              "3718",
+              "Aeródromo Sundown"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Operações de gangue"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "1886",
+              "Palmer Fishing Warehouse"
+            ],
+            [
+              "1819",
+              "Esconderijo de Watson Bay"
+            ],
+            [
+              "6823",
+              "Brooks Boatworks"
+            ],
+            [
+              "6969",
+              "La Cascara Motel"
+            ],
+            [
+              "0300",
+              "Kingpin Bowling (não confirmado)"
+            ],
+            [
+              "6769",
+              "Sunrise RV Park"
+            ],
+            [
+              "7777",
+              "Ferro-velho Nova Auto"
+            ],
+            [
+              "2121",
+              "Farm Fix"
+            ],
+            [
+              "1982",
+              "Thirsty Wolf"
+            ],
+            [
+              "4124",
+              "Comércio ilegal de tênis"
+            ],
+            [
+              "4444",
+              "Garagem do JanJak"
+            ],
+            [
+              "1965",
+              "Casa Guardia"
+            ],
+            [
+              "1122",
+              "Saber Shipping Facility"
+            ],
+            [
+              "8046",
+              "Saber Shipping Yard"
+            ]
+          ]
+        },
+        {
+          "tipo": "titulo",
+          "txt": "Segredos e bunkers"
+        },
+        {
+          "tipo": "tabela",
+          "itens": [
+            [
+              "092319",
+              "Garagem da Party House"
+            ],
+            [
+              "44017",
+              "Trailer de Cottonmouth"
+            ],
+            [
+              "4242",
+              "Belpoint, quarto 115"
+            ],
+            [
+              "CLEAVES",
+              "Senha do computador: cofre 0072 e porta da doca 0212"
+            ],
+            [
+              "360782",
+              "Red Apple Orchard"
+            ],
+            [
+              "1 a 4 em qualquer ordem",
+              "Bunker do OVNI"
+            ],
+            [
+              "2314",
+              "Bunker alienígena (não confirmado)"
+            ],
+            [
+              "62412",
+              "Lavanderia"
+            ],
+            [
+              "9256",
+              "Leonida Carrier"
+            ],
+            [
+              "MuffinsQueen15",
+              "Senha que leva à garagem 92665"
+            ],
+            [
+              "789987 · 031462",
+              "Black Eagle: porta e cofre"
+            ],
+            [
+              "9790",
+              "Casa no Slum"
+            ],
+            [
+              "7869",
+              "Stormy"
+            ],
+            [
+              "955214",
+              "Marbelle"
+            ],
+            [
+              "69185",
+              "Galpão da torre de incêndio"
+            ],
+            [
+              "5800",
+              "Chatfield Storage"
+            ],
+            [
+              "085355",
+              "Escotilha do IAA"
+            ],
+            [
+              "090607",
+              "Dentro do IAA"
+            ],
+            [
+              "010317 · 2975",
+              "Bunker do presidente"
+            ],
+            [
+              "5270",
+              "Pátio do Randy"
+            ],
+            [
+              "1426",
+              "Fachada de charutos"
+            ],
+            [
+              "8554013",
+              "Sede dos No Flushers"
+            ],
+            [
+              "80085",
+              "Instalação Burg 1"
+            ],
+            [
+              "3612",
+              "Porta de bunker"
+            ],
+            [
+              "1739 e 9010",
+              "Outros pontos citados pelos jogadores, sem lugar confirmado"
+            ]
+          ]
+        },
+        {
+          "tipo": "dicas",
+          "itens": [
+            {
+              "t": "Lojas e bancos",
+              "txt": "O cofre de loja e de banco muda em cada save: use o Foco ou faça o funcionário abrir."
+            },
+            {
+              "t": "Não abriu?",
+              "txt": "Alguns códigos vieram de um site só. Se não funcionar, procure o bilhete ou o computador perto da porta."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
