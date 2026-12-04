@@ -104,7 +104,23 @@
   <div id="cartao-desc" class="cartao-desc"></div>
   <button id="btn-feito" class="btn btn-feito">Marcar como feito</button>
   <button id="btn-so" class="btn btn-2 btn-so"></button>
+  <button id="btn-rota-prox" class="btn btn-rota-prox" hidden>Ir para a próxima parada</button>
+  <button id="btn-rota" class="btn btn-2 btn-so">Montar rota a partir daqui</button>
 </article>
+
+<section id="rota-escolha" class="cartao rota-escolha" hidden aria-labelledby="rota-titulo">
+  <button class="btn-ic fechar" id="rota-fechar" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="rota-titulo">Montar rota</h2>
+  <p class="texto">Começa em <b id="rota-org"></b> e segue pelas ruas do mapa, na ordem que dá menos estrada. O que você já marcou fica de fora.</p>
+  <div class="acoes-col" id="rota-opcoes"></div>
+</section>
+
+<div class="rota-barra" id="rota-barra" hidden>
+  <span class="rota-txt" id="rota-txt"></span>
+  <button id="rota-prox">Próximo</button>
+  <button id="rota-pular">Pular</button>
+  <button id="rota-sair" aria-label="Sair da rota">Sair</button>
+</div>
 
 <div id="visor" class="visor" hidden role="dialog" aria-modal="true" aria-label="Fotos do local">
   <div id="visor-fotos" class="visor-fotos"></div>

@@ -300,3 +300,27 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
 .g-checks strong{color:var(--texto);font-weight:600}
 .g-checks input:checked+span strong{color:var(--texto-2)}
 .chip-cem{border-color:var(--sol);color:var(--sol);font-weight:600}
+
+/* rota (v20): ordem mais curta pelas ruas */
+.btn-rota-prox{width:100%;margin-top:8px;background:var(--sol);color:var(--noite)}
+.btn-rota-prox:active{background:#e89a2c}
+.rota-escolha h2{margin-top:0}
+.rota-op{justify-content:space-between;gap:12px;text-align:left}
+.rota-op small{color:var(--texto-2);font-size:13px;font-weight:500;white-space:nowrap}
+.rota-op:disabled{opacity:.5}
+.rota-barra{position:fixed;z-index:1000;left:12px;right:12px;bottom:calc(66px + var(--base-segura));display:flex;align-items:center;gap:6px;background:var(--noite);border:1px solid var(--sol);border-radius:16px;padding:6px 6px 6px 12px;box-shadow:var(--sombra);font-size:13px}
+.rota-barra[hidden]{display:none}
+.rota-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--texto-2)}
+.rota-txt b{color:var(--sol);font-weight:700}
+.rota-txt strong{color:var(--texto);font-weight:600}
+.rota-barra button{flex:none;height:36px;padding:0 12px;border-radius:12px;border:1px solid var(--linha);background:var(--superficie);color:var(--texto);font-weight:600;font-size:13px;cursor:pointer}
+.rota-barra #rota-prox{background:var(--sol);border-color:var(--sol);color:var(--noite)}
+.rota-barra #rota-sair{background:none;border-color:transparent;color:var(--texto-2);padding:0 8px}
+.com-rota .aviso{bottom:calc(128px + var(--base-segura))}
+.rota-ic{background:none;border:0}
+.rota-num{position:absolute;left:7px;bottom:7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;display:grid;place-items:center;border-radius:10px;background:var(--sol);color:var(--noite);border:1.5px solid var(--noite);font:700 11px/1 var(--corpo);font-variant-numeric:tabular-nums;box-shadow:0 1px 4px rgba(0,0,0,.5);white-space:nowrap}
+.rota-num.prox{background:var(--rosa);color:#fff;font-size:12px;height:22px;min-width:22px}
+@media (min-width:900px){
+  .rota-barra{left:396px;right:auto;bottom:16px;width:min(560px,calc(100% - 828px));min-width:340px}
+  .com-rota .aviso{bottom:80px}
+}

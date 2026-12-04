@@ -121,6 +121,7 @@
     pintarSo();
     atualizarProgresso();
     ligarEventos();
+    if (rota) desenharRota().catch(() => {});
     if (!importarDeTexto(location.hash)) abrirDoHash();
     iniciarNuvem();
   }
@@ -618,6 +619,8 @@
     $('#btn-feito').hidden = !marcavel(l);
     pintarBotaoSo();
     pintarBotaoFeito();
+    pintarRotaNoCartao();
+    fecharEscolhaRota();
     cartao.hidden = false;
     cartao.scrollTop = 0;
     fecharGaveta();
@@ -693,6 +696,7 @@
     if (esconderFeitos) desenharPontos();
     pintarFiltros();
     atualizarProgresso();
+    if (rota) desenharRota();
   }
 
   // ---------- busca ----------
@@ -816,6 +820,7 @@
     pintarFiltros();
     atualizarProgresso();
     if (atual) pintarBotaoFeito();
+    if (rota) desenharRota();
   }
 
   let tAviso;
@@ -832,8 +837,333 @@
     if (id && porId.has(id)) abrir(id);
   }
 
+  // ---------- rota (v20): a ordem que dá menos estrada, seguindo as ruas do mapa ----------
+  // rotas.json: ruas tiradas da imagem do próprio mapa. n = nós (x,y em pixels do zoom 14), e = trechos
+  // [a, b, comprimento, curvas...], s = para cada local, o nó da rua mais perto e a distância até ela.
+  // A rota fica guardada à parte (CHAVE_ROTA) e só LÊ o progresso: nunca marca nem desmarca nada.
+  const CHAVE_ROTA = P + 'rota';
+  const MAX_MATRIZ = 350; // até aqui, a ordem usa a distância real pelas ruas entre todos os pontos
+  const FORA_DA_RUA = 3; // ir em linha reta (barco, a pé) custa 3x; só vale quando a rua dá uma volta enorme
+  let ruas = null, rota = ler(CHAVE_ROTA, null), camRota = null, calculando = false;
+  const trechos = new Map();
+  const pausa = () => new Promise((ok) => setTimeout(ok, 0));
+
+  async function carregarRuas() {
+    if (ruas) return ruas;
+    const d = await (await fetch('rotas.json')).json();
+    const n = d.n.length / 2, X = new Float64Array(n), Y = new Float64Array(n);
+    for (let i = 0; i < n; i++) { X[i] = d.n[2 * i]; Y[i] = d.n[2 * i + 1]; }
+    const m = d.e.length, A = new Int32Array(m), B = new Int32Array(m), C = new Float64Array(m);
+    const ini = new Int32Array(n + 1);
+    d.e.forEach((e, i) => { A[i] = e[0]; B[i] = e[1]; C[i] = e[2]; ini[e[0] + 1]++; ini[e[1] + 1]++; });
+    for (let i = 0; i < n; i++) ini[i + 1] += ini[i];
+    const adj = new Int32Array(2 * m), pos = ini.slice(0, n);
+    for (let i = 0; i < m; i++) { adj[pos[A[i]]++] = i; adj[pos[B[i]]++] = i; }
+    ruas = { n, X, Y, A, B, C, ini, adj, curva: d.e.map((e) => e.slice(3)), s: d.s, o: d.o, z: d.z };
+    return ruas;
+  }
+
+  // menor caminho a partir de um nó; para assim que chegar em todos os alvos
+  function caminhos(org, alvos) {
+    const { n, A, B, C, ini, adj } = ruas;
+    const dist = new Float64Array(n).fill(Infinity), via = new Int32Array(n).fill(-1), ok = new Uint8Array(n);
+    const hn = [], hd = [];
+    let falta = alvos.size;
+    const por = (v, dv) => {
+      let i = hn.length; hn.push(v); hd.push(dv);
+      while (i > 0) { const p = (i - 1) >> 1; if (hd[p] <= dv) break; hn[i] = hn[p]; hd[i] = hd[p]; i = p; }
+      hn[i] = v; hd[i] = dv;
+    };
+    const tirar = () => {
+      const v = hn[0], uv = hn.pop(), ud = hd.pop(), L = hn.length;
+      if (L) {
+        let i = 0;
+        for (;;) {
+          let c = 2 * i + 1;
+          if (c >= L) break;
+          if (c + 1 < L && hd[c + 1] < hd[c]) c++;
+          if (hd[c] >= ud) break;
+          hn[i] = hn[c]; hd[i] = hd[c]; i = c;
+        }
+        hn[i] = uv; hd[i] = ud;
+      }
+      return v;
+    };
+    dist[org] = 0; por(org, 0);
+    while (hn.length) {
+      const dv = hd[0], v = tirar();
+      if (ok[v]) continue;
+      ok[v] = 1;
+      if (alvos.has(v) && --falta <= 0) break;
+      for (let k = ini[v]; k < ini[v + 1]; k++) {
+        const e = adj[k], w = A[e] === v ? B[e] : A[e], nd = dv + C[e];
+        if (nd < dist[w]) { dist[w] = nd; via[w] = e; por(w, nd); }
+      }
+    }
+    return { dist, via };
+  }
+
+  const pxDe = (l) => { const p = mapa.project([l.lat, l.lng], ruas.z); return [p.x - ruas.o, p.y - ruas.o]; };
+  const llDe = (x, y) => mapa.unproject([x + ruas.o, y + ruas.o], ruas.z);
+  const reta = (a, b) => { const p = pxDe(a), q = pxDe(b); return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+
+  // trecho entre dois locais: pontos para desenhar e o custo (em pixels do zoom 14)
+  function trecho(a, b) {
+    const k = a.id + '>' + b.id;
+    if (trechos.has(k)) return trechos.get(k);
+    const [na, sa] = ruas.s[a.id], [nb, sb] = ruas.s[b.id], r = reta(a, b);
+    let t;
+    if (na === nb) {
+      t = { pts: [[a.lat, a.lng], llDe(ruas.X[na], ruas.Y[na]), [b.lat, b.lng]], d: Math.min(sa + sb, r) };
+    } else {
+      const { dist, via } = caminhos(na, new Set([nb]));
+      const pelaRua = sa + dist[nb] + sb;
+      if (!isFinite(pelaRua) || r * FORA_DA_RUA < pelaRua) {
+        t = { pts: [[a.lat, a.lng], [b.lat, b.lng]], d: r * FORA_DA_RUA, fora: true };
+      } else {
+        const { A, B, X, Y, curva } = ruas, seq = [];
+        for (let v = nb; v !== na;) { const e = via[v], u = A[e] === v ? B[e] : A[e]; seq.push([e, u, v]); v = u; }
+        seq.reverse();
+        const xy = [[X[na], Y[na]]];
+        seq.forEach(([e, u, v]) => {
+          const c = curva[e], meio = [];
+          let x = X[A[e]], y = Y[A[e]];
+          for (let i = 0; i < c.length; i += 2) { x += c[i]; y += c[i + 1]; meio.push([x, y]); }
+          if (A[e] !== u) meio.reverse();
+          xy.push(...meio, [X[v], Y[v]]);
+        });
+        t = { pts: [[a.lat, a.lng], ...xy.map(([x, y]) => llDe(x, y)), [b.lat, b.lng]], d: pelaRua };
+      }
+    }
+    trechos.set(k, t);
+    return t;
+  }
+
+  // o que dá para pôr na rota a partir deste local (sem o que já foi feito; lugar alternativo não entra)
+  function opcoesRota(l) {
+    const c = catPorId.get(l.c), g = grupoPorId.get(c.g);
+    const falta = (ls) => ls.filter((x) => unico(x) && !(marcavel(x) && feito(x)));
+    const ops = [{ nome: c.nome, ls: falta(locaisPorCat.get(c.id)) }];
+    const doGrupo = D.categorias.filter((x) => x.g === g.id);
+    if (doGrupo.length > 1) ops.push({ nome: 'Tudo de ' + g.nome, ls: falta(doGrupo.flatMap((x) => locaisPorCat.get(x.id))) });
+    ops.push({ nome: 'O que está aparecendo no mapa', ls: falta(D.locais.filter(visivel)) });
+    ops.push({ nome: 'Tudo que conta para 100%', ls: falta(D.locais.filter((x) => catPorId.get(x.c).cem)) });
+    const vistos = new Set();
+    return ops.filter((o) => {
+      const k = o.ls.map((x) => x.id).sort().join();
+      if (!o.ls.length || vistos.has(k)) return false;
+      vistos.add(k);
+      return true;
+    });
+  }
+
+  let opsAbertas = [], orgAberta = null;
+  function abrirEscolhaRota() {
+    if (!atual) return;
+    orgAberta = atual;
+    opsAbertas = opcoesRota(atual);
+    $('#rota-org').textContent = atual.t;
+    $('#rota-opcoes').innerHTML = opsAbertas.map((o, i) => `<button class="btn btn-2 rota-op" data-op="${i}"><span>${esc(o.nome)}</span>
+      <small>${o.ls.length} ${o.ls.length === 1 ? 'parada' : 'paradas'}</small></button>`).join('') ||
+      '<p class="texto">Você já fez tudo por aqui.</p>';
+    fecharCartao();
+    $('#rota-escolha').hidden = false;
+  }
+
+  function fecharEscolhaRota() { $('#rota-escolha').hidden = true; }
+
+  async function montarRota(org, nome, ls) {
+    if (calculando) return;
+    calculando = true;
+    document.querySelectorAll('.rota-op').forEach((b) => { b.disabled = true; });
+    aviso(ls.length > 150 ? `Calculando a rota de ${ls.length} paradas… pode levar alguns segundos.` : 'Calculando a rota…');
+    try {
+      await carregarRuas();
+      await pausa();
+      const pts = [org, ...ls.filter((x) => x !== org)], n = pts.length;
+      let custo;
+      if (n <= MAX_MATRIZ) {
+        // distância real pelas ruas entre todos os pontos
+        const M = new Float64Array(n * n), no = pts.map((x) => ruas.s[x.id][0]), sn = pts.map((x) => ruas.s[x.id][1]);
+        const alvos = new Set(no);
+        for (let i = 0; i < n; i++) {
+          const { dist } = caminhos(no[i], alvos);
+          for (let j = 0; j < n; j++) {
+            if (i === j) continue;
+            const r = reta(pts[i], pts[j]);
+            M[i * n + j] = no[i] === no[j] ? Math.min(sn[i] + sn[j], r) : Math.min(sn[i] + dist[no[j]] + sn[j], r * FORA_DA_RUA);
+          }
+          if (i % 15 === 14) await pausa();
+        }
+        custo = (i, j) => M[i * n + j];
+      } else {
+        // muitos pontos: a ordem sai pela distância em linha reta (aproximada); o desenho segue as ruas igual
+        const xy = pts.map(pxDe);
+        custo = (i, j) => Math.hypot(xy[i][0] - xy[j][0], xy[i][1] - xy[j][1]);
+      }
+      // 1) sempre o mais perto que falta; 2) desfaz os cruzamentos (2-opt) enquanto melhorar
+      const ord = [0], usado = new Uint8Array(n); usado[0] = 1;
+      for (let k = 1; k < n; k++) {
+        const u = ord[k - 1];
+        let mel = -1, md = Infinity;
+        for (let j = 0; j < n; j++) if (!usado[j] && custo(u, j) < md) { md = custo(u, j); mel = j; }
+        ord.push(mel); usado[mel] = 1;
+      }
+      const t0 = performance.now();
+      let melhorou = true;
+      while (melhorou && performance.now() - t0 < 4000) {
+        melhorou = false;
+        for (let i = 1; i < n - 1; i++) {
+          for (let k = i + 1; k < n; k++) {
+            const a = ord[i - 1], b = ord[i], c = ord[k], d = k + 1 < n ? ord[k + 1] : -1;
+            const delta = custo(a, c) - custo(a, b) + (d >= 0 ? custo(b, d) - custo(c, d) : 0);
+            if (delta < -0.5) {
+              for (let x = i, y = k; x < y; x++, y--) { const t = ord[x]; ord[x] = ord[y]; ord[y] = t; }
+              melhorou = true;
+            }
+          }
+          if (i % 40 === 0) await pausa();
+        }
+      }
+      const naLista = ls.includes(org);
+      rota = { nome, origem: org.id, ids: ord.map((i) => pts[i].id).filter((id, i) => i > 0 || naLista), pulados: [] };
+      gravar(CHAVE_ROTA, rota);
+      fecharEscolhaRota();
+      // os tipos da rota aparecem no mapa
+      const cats = new Set(ls.map((x) => x.c));
+      if ([...cats].some((c) => ocultas.has(c))) {
+        largarSo();
+        cats.forEach((c) => ocultas.delete(c));
+        mudouFiltro();
+      }
+      await desenharRota(true);
+      aviso(`Rota pronta: ${rota.ids.length} ${rota.ids.length === 1 ? 'parada' : 'paradas'}.`);
+    } catch (e) {
+      console.error(e);
+      aviso('Não deu para montar a rota. Confira a internet e tente de novo.');
+    } finally {
+      calculando = false;
+      document.querySelectorAll('.rota-op').forEach((b) => { b.disabled = false; });
+    }
+  }
+
+  // paradas que faltam: sem o que já foi marcado e sem o que foi pulado
+  function faltamNaRota() {
+    if (!rota) return [];
+    const pul = new Set(rota.pulados);
+    return rota.ids.map((id) => porId.get(id)).filter((l) => l && !pul.has(l.id) && !(marcavel(l) && feito(l)));
+  }
+
+  // de onde sai a linha: a última parada antes da próxima que falta (ou o começo)
+  function pontoAtual(prox) {
+    if (!prox) return null;
+    const i = rota.ids.indexOf(prox.id);
+    return porId.get(i > 0 ? rota.ids[i - 1] : rota.origem) || null;
+  }
+
+  let desenhoN = 0;
+  async function desenharRota(enquadrar) {
+    const meu = ++desenhoN;
+    if (!camRota) {
+      mapa.createPane('rota').style.zIndex = 390; // embaixo dos ícones, que continuam clicáveis
+      camRota = L.layerGroup().addTo(mapa);
+    }
+    camRota.clearLayers();
+    document.body.classList.toggle('com-rota', !!rota);
+    $('#rota-barra').hidden = !rota;
+    if (atual) pintarRotaNoCartao();
+    if (!rota) return;
+    const falta = faltamNaRota();
+    pintarBarraRota(falta);
+    if (!falta.length) return;
+    await carregarRuas();
+    if (meu !== desenhoN) return;
+    const r = L.svg({ pane: 'rota' });
+    const ini = pontoAtual(falta[0]);
+    const cadeia = ini && ini !== falta[0] ? [ini, ...falta] : falta;
+    const linhas = [];
+    for (let i = 0; i + 1 < cadeia.length; i++) {
+      linhas.push(trecho(cadeia[i], cadeia[i + 1]));
+      if (i % 60 === 59) { await pausa(); if (meu !== desenhoN) return; }
+    }
+    const resto = linhas.slice(cadeia === falta ? 0 : 1);
+    const prim = cadeia === falta ? null : linhas[0];
+    const op = { renderer: r, interactive: false, lineCap: 'round', lineJoin: 'round' };
+    const naRua = resto.filter((t) => !t.fora).map((t) => t.pts), reto = resto.filter((t) => t.fora).map((t) => t.pts);
+    if (naRua.length) {
+      L.polyline(naRua, { ...op, color: '#0E1430', weight: 7, opacity: .7 }).addTo(camRota);
+      L.polyline(naRua, { ...op, color: '#FF3E8A', weight: 4, opacity: .9 }).addTo(camRota);
+    }
+    if (reto.length) L.polyline(reto, { ...op, color: '#FF3E8A', weight: 3, opacity: .9, dashArray: '2 9' }).addTo(camRota);
+    if (prim) {
+      L.polyline(prim.pts, { ...op, color: '#0E1430', weight: 9, opacity: .8 }).addTo(camRota);
+      L.polyline(prim.pts, { ...op, color: '#FFB547', weight: 5, dashArray: prim.fora ? '2 10' : null }).addTo(camRota);
+    }
+    // número de cada parada (as próximas 400, para não pesar)
+    falta.slice(0, 400).forEach((l, i) => {
+      const n = rota.ids.indexOf(l.id) + 1;
+      L.marker([l.lat, l.lng], {
+        interactive: false, keyboard: false, pane: 'markerPane', zIndexOffset: i === 0 ? 1000 : -i,
+        icon: L.divIcon({ className: 'rota-ic', iconSize: [0, 0], html: `<span class="rota-num${i === 0 ? ' prox' : ''}">${n}</span>` })
+      }).addTo(camRota);
+    });
+    if (enquadrar) mostrarArea(cadeia.slice(0, 1 + Math.min(cadeia.length - 1, 12)));
+  }
+
+  function pintarBarraRota(falta) {
+    const tot = rota.ids.length, n = tot - falta.length;
+    $('#rota-txt').innerHTML = falta.length
+      ? `<b>${n}/${tot}</b> · próximo: <strong>${esc(falta[0].t)}</strong>`
+      : `<b>${tot}/${tot}</b> · rota completa!`;
+    $('#rota-prox').hidden = $('#rota-pular').hidden = !falta.length;
+  }
+
+  function pintarRotaNoCartao() {
+    const falta = faltamNaRota();
+    $('#btn-rota-prox').hidden = !rota || !falta.length;
+    if (!rota || !falta.length) return;
+    const prox = falta[0] === atual ? falta[1] : falta[0];
+    $('#btn-rota-prox').hidden = !prox;
+    if (prox) $('#btn-rota-prox').textContent = `Próxima parada (${rota.ids.indexOf(prox.id) + 1}): ${prox.t}`;
+  }
+
+  function irProximaParada() {
+    const falta = faltamNaRota();
+    if (!falta.length) return;
+    const prox = atual && falta[0] === atual ? falta[1] : falta[0];
+    if (prox) abrir(prox.id);
+  }
+
+  function pularParada() {
+    const falta = faltamNaRota();
+    if (!falta.length) return;
+    rota.pulados.push(falta[0].id);
+    gravar(CHAVE_ROTA, rota);
+    desenharRota();
+    if (falta[1]) abrir(falta[1].id);
+  }
+
+  function sairDaRota() {
+    rota = null;
+    gravar(CHAVE_ROTA, null);
+    desenharRota();
+    aviso('Rota apagada. O progresso continua igual.');
+  }
+
   // ---------- eventos ----------
   function ligarEventos() {
+    $('#btn-rota').addEventListener('click', abrirEscolhaRota);
+    $('#btn-rota-prox').addEventListener('click', irProximaParada);
+    $('#rota-fechar').addEventListener('click', fecharEscolhaRota);
+    $('#rota-opcoes').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-op]');
+      if (!b || !orgAberta) return;
+      const o = opsAbertas[+b.dataset.op];
+      montarRota(orgAberta, o.nome, o.ls);
+    });
+    $('#rota-prox').addEventListener('click', irProximaParada);
+    $('#rota-pular').addEventListener('click', pularParada);
+    $('#rota-sair').addEventListener('click', sairDaRota);
     $('#cartao-fotos').addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (b) abrirVisor(+b.dataset.foto); });
     $('#visor-fechar').addEventListener('click', fecharVisor);
     $('#visor-fotos').addEventListener('click', (e) => { if (e.target === e.currentTarget) fecharVisor(); });
@@ -862,10 +1192,11 @@
       const a = e.target.closest('[data-ir]');
       if (a) { e.preventDefault(); abrir(+a.dataset.ir); }
     });
-    mapa.on('click', () => { if (atual) fecharCartao(); $('#resultados').hidden = true; });
+    mapa.on('click', () => { fecharEscolhaRota(); if (atual) fecharCartao(); $('#resultados').hidden = true; });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
       if (!$('#resultados').hidden) { $('#resultados').hidden = true; return; }
+      if (!$('#rota-escolha').hidden) { fecharEscolhaRota(); return; }
       if (atual) fecharCartao(); else fecharGaveta();
     });
 
