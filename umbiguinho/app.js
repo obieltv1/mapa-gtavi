@@ -1009,21 +1009,60 @@
         for (let j = 0; j < n; j++) if (!usado[j] && custo(u, j) < md) { md = custo(u, j); mel = j; }
         ord.push(mel); usado[mel] = 1;
       }
-      const t0 = performance.now();
-      let melhorou = true;
-      while (melhorou && performance.now() - t0 < 4000) {
-        melhorou = false;
-        for (let i = 1; i < n - 1; i++) {
-          for (let k = i + 1; k < n; k++) {
-            const a = ord[i - 1], b = ord[i], c = ord[k], d = k + 1 < n ? ord[k + 1] : -1;
-            const delta = custo(a, c) - custo(a, b) + (d >= 0 ? custo(b, d) - custo(c, d) : 0);
-            if (delta < -0.5) {
-              for (let x = i, y = k; x < y; x++, y--) { const t = ord[x]; ord[x] = ord[y]; ord[y] = t; }
-              melhorou = true;
+      const t0 = performance.now(), PRAZO = 5000;
+      // 2-opt: desfaz cruzamentos
+      const doisOpt = async () => {
+        let mudou = false, melhorou = true;
+        while (melhorou && performance.now() - t0 < PRAZO) {
+          melhorou = false;
+          for (let i = 1; i < n - 1; i++) {
+            for (let k = i + 1; k < n; k++) {
+              const a = ord[i - 1], b = ord[i], c = ord[k], d = k + 1 < n ? ord[k + 1] : -1;
+              const delta = custo(a, c) - custo(a, b) + (d >= 0 ? custo(b, d) - custo(c, d) : 0);
+              if (delta < -0.5) {
+                for (let x = i, y = k; x < y; x++, y--) { const t = ord[x]; ord[x] = ord[y]; ord[y] = t; }
+                melhorou = mudou = true;
+              }
             }
+            if (i % 40 === 0) await pausa();
           }
-          if (i % 40 === 0) await pausa();
         }
+        return mudou;
+      };
+      // or-opt: tira um pedaço de 1 a 3 paradas e encaixa onde ficar mais curto (de frente ou ao contrário)
+      const orOpt = async () => {
+        let mudou = false;
+        for (let L = 1; L <= 3; L++) {
+          for (let i = 1; i + L <= n; i++) {
+            if (performance.now() - t0 > PRAZO) return mudou;
+            const s0 = ord[i], s1 = ord[i + L - 1], p = ord[i - 1], q = i + L < n ? ord[i + L] : -1;
+            const tira = custo(p, s0) + (q >= 0 ? custo(s1, q) - custo(p, q) : 0);
+            let mel = -0.5, onde = -1, inv = false;
+            for (let j = 0; j < n; j++) {
+              if (j >= i - 1 && j < i + L) continue; // encaixe depois de ord[j], fora do próprio pedaço
+              const a = ord[j], b = j + 1 < n ? ord[j + 1] : -1;
+              const base = b >= 0 ? custo(a, b) : 0;
+              const fr = custo(a, s0) + (b >= 0 ? custo(s1, b) : 0) - base - tira;
+              const av = custo(a, s1) + (b >= 0 ? custo(s0, b) : 0) - base - tira;
+              if (fr < mel) { mel = fr; onde = j; inv = false; }
+              if (av < mel) { mel = av; onde = j; inv = true; }
+            }
+            if (onde >= 0) {
+              const ped = ord.splice(i, L);
+              if (inv) ped.reverse();
+              const at = onde < i ? onde + 1 : onde + 1 - L;
+              ord.splice(at, 0, ...ped);
+              mudou = true;
+            }
+            if (i % 60 === 0) await pausa();
+          }
+        }
+        return mudou;
+      };
+      await doisOpt();
+      for (let v = 0; v < 6 && performance.now() - t0 < PRAZO; v++) {
+        if (!(await orOpt())) break;
+        await doisOpt();
       }
       const naLista = ls.includes(org);
       rota = { nome, origem: org.id, ids: ord.map((i) => pts[i].id).filter((id, i) => i > 0 || naLista), pulados: [] };
