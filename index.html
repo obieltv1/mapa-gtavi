@@ -13,4 +13,14 @@ a+a{background:#2A3466}
 <a href="umbiguinho/">Mapa do Umbiguinho</a>
 <a href="otario/">Mapa do Otário</a>
 <a href="gustavowara/">Mapa do Gustavo Wara</a>
+<script>
+// link de rota (#r=...): leva a rota junto para o mapa que a pessoa escolher
+if (/[#&]r=/.test(location.hash)) {
+  document.querySelectorAll('a').forEach(function (a) { a.href = a.getAttribute('href') + location.hash; });
+  var t = document.createElement('p');
+  t.textContent = 'Te mandaram uma rota. Abra no seu mapa:';
+  t.style.cssText = 'margin:0;text-align:center';
+  document.body.insertBefore(t, document.body.firstChild);
+}
+</script>
 </body></html>

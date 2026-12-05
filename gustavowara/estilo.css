@@ -324,3 +324,17 @@ button.prog-c:hover,button.prog-c:active{background:var(--superficie)}
   .rota-barra{left:396px;right:auto;bottom:16px;width:min(560px,calc(100% - 828px));min-width:340px}
   .com-rota .aviso{bottom:80px}
 }
+
+/* v22: ajustes da rota */
+.rota-rot{margin:10px 0 4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--texto-2)}
+.rota-ajustes .seg{font-size:13px;height:34px}
+.rota-bairro{margin:4px 0 2px;cursor:pointer}
+#rota-desc{margin:10px 0}
+#rota-tipos[hidden]{display:none}
+#rota-tipos .chip{align-self:flex-start;cursor:pointer}
+.rota-tipos-lista{max-height:38dvh;overflow:auto;border:1px solid var(--linha);border-radius:12px;padding:4px 10px}
+.rota-tipos-lista h3{margin:10px 0 4px;font-size:13px;color:var(--texto-2)}
+.rota-tipo{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer}
+.rota-tipo span:not(.ico){flex:1;min-width:0}
+.rota-tipo b{color:var(--texto-2);font-weight:600;font-size:13px}
+.rota-tipo input{accent-color:var(--rosa);width:20px;height:20px;margin:0}

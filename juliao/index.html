@@ -105,14 +105,19 @@
   <button id="btn-feito" class="btn btn-feito">Marcar como feito</button>
   <button id="btn-so" class="btn btn-2 btn-so"></button>
   <button id="btn-rota-prox" class="btn btn-rota-prox" hidden>Ir para a próxima parada</button>
-  <button id="btn-rota" class="btn btn-2 btn-so">Montar rota a partir daqui</button>
+  <button id="btn-rota-refazer" class="btn btn-2 btn-so" hidden>Refazer a rota a partir daqui</button>
+  <button id="btn-rota-enviar" class="btn btn-2 btn-so" hidden>Mandar esta rota para um amigo</button>
+  <button id="btn-rota" class="btn btn-2 btn-so">Montar rota nova a partir daqui</button>
 </article>
 
 <section id="rota-escolha" class="cartao rota-escolha" hidden aria-labelledby="rota-titulo">
   <button class="btn-ic fechar" id="rota-fechar" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <h2 id="rota-titulo">Montar rota</h2>
-  <p class="texto">Começa em <b id="rota-org"></b> e segue pelas ruas do mapa, na ordem que dá menos estrada. O que você já marcou fica de fora.</p>
+  <p class="texto">Começa em <b id="rota-org"></b>.</p>
+  <div id="rota-ajustes" class="rota-ajustes"></div>
+  <p class="texto mudo" id="rota-desc"></p>
   <div class="acoes-col" id="rota-opcoes"></div>
+  <div class="acoes-col" id="rota-tipos" hidden></div>
 </section>
 
 <div class="rota-barra" id="rota-barra" hidden>
