@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa de Leonida (Biel)</title>
+<meta name="description" content="Mapa de Leonida (GTA 6) em português, com seu progresso salvo no aparelho.">
+<meta name="theme-color" content="#0E1430">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leonida Biel">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="mapa" aria-label="Mapa de Leonida"></div>
+
+<header class="topo">
+  <div class="busca">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+    <input id="busca" type="search" placeholder="Buscar local, categoria ou bairro" autocomplete="off" aria-label="Buscar">
+    <button id="limpar-busca" class="btn-ic" hidden aria-label="Limpar busca"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <button id="btn-guia" class="btn-flut btn-guia" aria-label="Abrir o guia do jogo" title="Guia">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5Z"/></svg>
+  </button>
+  <button id="btn-dia" class="btn-flut" aria-label="Trocar para mapa noturno" title="Dia / noite">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+  </button>
+  <ul id="resultados" class="resultados" hidden></ul>
+</header>
+
+<div class="progresso-mini" id="progresso-mini" aria-live="polite"></div>
+
+<div class="so-barra" id="so-barra" hidden>
+  <span id="so-nome"></span>
+  <button id="so-sair" class="so-sair">Mostrar o resto</button>
+</div>
+
+<section id="gaveta" class="gaveta" aria-label="Painel">
+  <button class="alca" id="alca" aria-expanded="false" aria-controls="gaveta-corpo">
+    <span class="alca-barra" aria-hidden="true"></span>
+    <span class="alca-txt">Filtros e progresso</span>
+  </button>
+  <nav class="abas" role="tablist">
+    <button role="tab" class="aba ativa" data-aba="filtros" aria-selected="true">Filtros</button>
+    <button role="tab" class="aba" data-aba="progresso" aria-selected="false">Progresso</button>
+    <button role="tab" class="aba" data-aba="trofeus" aria-selected="false">Troféus</button>
+    <button role="tab" class="aba" data-aba="trajes" aria-selected="false">Trajes</button>
+    <button role="tab" class="aba" data-aba="animais" aria-selected="false">Animais</button>
+    <button role="tab" class="aba" data-aba="backup" aria-selected="false">Backup</button>
+  </nav>
+  <div id="gaveta-corpo" class="gaveta-corpo">
+    <div class="painel" data-painel="filtros">
+      <div class="acoes-linha">
+        <button class="chip" id="mostrar-tudo">Mostrar tudo</button>
+        <button class="chip" id="esconder-tudo">Esconder tudo</button>
+        <button class="chip chip-fav" id="so-favs" aria-pressed="false" title="Segure o dedo ou clique com o botão direito num tipo para favoritar">★ Favoritos</button>
+        <button class="chip chip-cem" id="so-100" title="Mostra só o que conta para os 100%">Só o que conta para 100%</button>
+        <label class="chip chip-check"><input type="checkbox" id="esconder-feitos"> Esconder o que já fiz</label>
+      </div>
+      <div id="lista-grupos"></div>
+    </div>
+    <div class="painel" data-painel="progresso" hidden>
+      <div id="prog-total"></div>
+      <div class="segmento" role="group" aria-label="Ver progresso">
+        <button class="seg ativa" data-vista="tipo" aria-pressed="true">Por tipo</button>
+        <button class="seg" data-vista="bairro" aria-pressed="false">Por bairro</button>
+      </div>
+      <p class="texto" id="prog-dica"></p>
+      <div id="lista-progresso"></div>
+    </div>
+    <div class="painel" data-painel="trajes" id="painel-trajes" hidden></div>
+    <div class="painel" data-painel="animais" id="painel-animais" hidden></div>
+    <div class="painel" data-painel="trofeus" id="painel-trofeus" hidden>
+      <div id="trof-total"></div>
+      <div class="segmento" role="group" aria-label="Quais troféus">
+        <button class="seg ativa" data-trof-filtro="todos">Todos</button>
+        <button class="seg" data-trof-filtro="falta">O que falta</button>
+        <button class="seg" data-trof-filtro="perder">Dá para perder</button>
+      </div>
+      <ul id="lista-trofeus" class="lista-trofeus"></ul>
+    </div>
+    <div class="painel" data-painel="backup" hidden>
+      <p class="texto" id="nuvem-status">Carregando a conta…</p>
+      <div class="acoes-col">
+        <button class="btn" id="btn-nuvem" disabled>Entrar com Google</button>
+      </div>
+      <p class="texto">Sem conta, as marcações ficam só neste aparelho. Dá para levar para outro pelo link do progresso: o que já estiver marcado lá continua.</p>
+      <div class="acoes-col">
+        <button class="btn btn-2" id="enviar-link">Enviar link do progresso</button>
+        <button class="btn btn-2" id="colar-link">Colar link do progresso</button>
+        <button class="btn btn-2" id="baixar-backup">Baixar backup</button>
+        <label class="btn btn-2">Restaurar backup<input type="file" id="arquivo-backup" accept=".json,application/json" hidden></label>
+        <button class="btn btn-perigo" id="zerar">Apagar todo o progresso</button>
+      </div>
+      <p class="texto mudo">Mapa e posições dos locais: MapGenie. Textos traduzidos para uso pessoal.</p>
+    </div>
+  </div>
+</section>
+
+<article id="cartao" class="cartao" hidden aria-live="polite">
+  <button class="btn-ic fechar" id="fechar-cartao" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="cartao-cab">
+    <span class="ico" id="cartao-cor"></span>
+    <span id="cartao-cat" class="cartao-cat"></span>
+  </div>
+  <h2 id="cartao-titulo"></h2>
+  <p id="cartao-regiao" class="cartao-regiao"></p>
+  <p id="cartao-cod" class="cartao-cod" hidden><span>Código</span><b></b></p>
+  <div id="cartao-fotos" class="cartao-fotos" hidden></div>
+  <div id="cartao-desc" class="cartao-desc"></div>
+  <button id="btn-feito" class="btn btn-feito">Marcar como feito</button>
+  <button id="btn-so" class="btn btn-2 btn-so"></button>
+  <button id="btn-rota-prox" class="btn btn-rota-prox" hidden>Ir para a próxima parada</button>
+  <button id="btn-rota-refazer" class="btn btn-2 btn-so" hidden>Refazer a rota a partir daqui</button>
+  <button id="btn-rota-tirar" class="btn btn-2 btn-so" hidden>Tirar desta rota (continua no mapa)</button>
+  <button id="btn-rota-enviar" class="btn btn-2 btn-so" hidden>Mandar esta rota para um amigo</button>
+  <button id="btn-rota" class="btn btn-2 btn-so">Montar rota nova a partir daqui</button>
+</article>
+
+<section id="rota-escolha" class="cartao rota-escolha" hidden aria-labelledby="rota-titulo">
+  <button class="btn-ic fechar" id="rota-fechar" aria-label="Fechar"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <h2 id="rota-titulo">Montar rota</h2>
+  <p class="texto">Começa em <b id="rota-org"></b>.</p>
+  <div id="rota-ajustes" class="rota-ajustes"></div>
+  <p class="texto mudo" id="rota-desc"></p>
+  <div class="acoes-col" id="rota-opcoes"></div>
+  <div class="acoes-col" id="rota-tipos" hidden></div>
+</section>
+
+<div class="rota-barra" id="rota-barra" hidden>
+  <span class="rota-txt" id="rota-txt"></span>
+  <button id="rota-prox">Próximo</button>
+  <button id="rota-pular">Pular</button>
+  <button id="rota-sair" aria-label="Sair da rota">Sair</button>
+</div>
+
+<div id="visor" class="visor" hidden role="dialog" aria-modal="true" aria-label="Fotos do local">
+  <div id="visor-fotos" class="visor-fotos"></div>
+  <span id="visor-conta" class="visor-conta"></span>
+  <button class="btn-ic visor-fechar" id="visor-fechar" aria-label="Fechar foto"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<section id="guia" class="guia" hidden role="dialog" aria-modal="true" aria-labelledby="guia-nome">
+  <div class="guia-caixa">
+    <header class="guia-topo">
+      <h2 id="guia-nome" class="guia-nome">Guia de Leonida</h2>
+      <button class="btn-ic" id="guia-fechar" aria-label="Fechar o guia"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <nav class="guia-abas" id="guia-abas" role="tablist" aria-label="Temas do guia"></nav>
+    <div class="guia-corpo" id="guia-corpo" role="tabpanel" tabindex="0"></div>
+  </div>
+</section>
+
+<div id="aviso" class="aviso" role="status" hidden></div>
+
+<script src="trava.js"></script>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+<script src="guia.js"></script>
+<script src="novidades.js"></script>
+<script src="trajes.js"></script>
+<script src="animais.js"></script>
+</body>
+</html>

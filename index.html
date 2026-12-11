@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapas de Leonida</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;background:#0E1430;color:#F4F0FF;font:18px system-ui,sans-serif;padding:16px}
+a{display:block;padding:18px 28px;border-radius:14px;background:#FF3E8A;color:#fff;text-decoration:none;text-align:center;font-weight:600}
+a+a{background:#2A3466}
+</style></head><body>
+<a href="biel/">Mapa do Biel</a>
+<a href="juliao/">Mapa do Julião</a>
+<a href="umbiguinho/">Mapa do Umbiguinho</a>
+<a href="gustavowara/">Mapa do Gustavo Wara</a>
+<script>
+// link de rota (#r=...): leva a rota junto para o mapa que a pessoa escolher
+if (/[#&]r=/.test(location.hash)) {
+  document.querySelectorAll('a').forEach(function (a) { a.href = a.getAttribute('href') + location.hash; });
+  var t = document.createElement('p');
+  t.textContent = 'Te mandaram uma rota. Abra no seu mapa:';
+  t.style.cssText = 'margin:0;text-align:center';
+  document.body.insertBefore(t, document.body.firstChild);
+}
+</script>
+</body></html>
