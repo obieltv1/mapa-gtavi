@@ -469,3 +469,6 @@ body.com-radar #rota-barra{visibility:hidden}
 .an-foto.an-vazio svg{width:44px;height:44px}
 .an-vazio small{font-size:10px}
 .an-foto.an-vazio small{font-size:13px}
+.an-info{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--superficie);font-size:14px}
+.an-info dt{color:var(--texto-2);font-weight:600}
+.an-info dd{margin:0}
