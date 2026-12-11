@@ -1,7 +1,7 @@
 ﻿// Guarda o app para abrir sem internet; os pedaÃ§os do mapa vÃ£o ficando guardados conforme vocÃª navega.
 // o nome do cache leva a pasta, para o mapa do Biel e o do pai nÃ£o apagarem o cache um do outro
 const BASE = new URL('./', self.location).pathname;
-const VERSAO = 'leonida-v38' + BASE;
+const VERSAO = 'leonida-v39' + BASE;
 const APP = ['./', 'index.html', 'estilo.css', 'app.js', 'guia.js', 'novidades.js', 'trajes.js', 'animais.js', 'animais.json', 'trava.js', 'guia.json', 'dados.json', 'rotas.json', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-180.png', 'icones/lista.png', 'icones/mapa.png'];
 // Ã­cones do jogo usados no guia
