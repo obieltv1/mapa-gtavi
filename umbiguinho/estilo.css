@@ -65,7 +65,7 @@ button{cursor:pointer;touch-action:manipulation}
 .busca input::-webkit-search-cancel-button{display:none}
 .btn-ic{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--texto-2)}
 .btn-ic:active{background:var(--superficie)}
-.btn-flut{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--noite);border:1px solid var(--linha);color:var(--sol);box-shadow:var(--sombra)}
+.btn-flut{flex-shrink:0;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:var(--noite);border:1px solid var(--linha);color:var(--sol);box-shadow:var(--sombra)}
 .btn-flut.noite{color:var(--rosa)}
 .resultados{flex-basis:100%;margin:0;padding:6px;list-style:none;background:var(--noite);border:1px solid var(--linha);border-radius:var(--raio);box-shadow:var(--sombra);max-height:min(60vh,420px);overflow:auto}
 .resultados li button{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;background:none;border-radius:10px;text-align:left;min-height:48px}

@@ -1,10 +1,10 @@
-﻿// Guarda o app para abrir sem internet; os pedaÃ§os do mapa vÃ£o ficando guardados conforme vocÃª navega.
-// o nome do cache leva a pasta, para o mapa do Biel e o do pai nÃ£o apagarem o cache um do outro
+// Guarda o app para abrir sem internet; os pedaços do mapa vão ficando guardados conforme você navega.
+// o nome do cache leva a pasta, para o mapa do Biel e o do pai não apagarem o cache um do outro
 const BASE = new URL('./', self.location).pathname;
-const VERSAO = 'leonida-v39' + BASE;
+const VERSAO = 'leonida-v40' + BASE;
 const APP = ['./', 'index.html', 'estilo.css', 'app.js', 'guia.js', 'novidades.js', 'trajes.js', 'animais.js', 'animais.json', 'trava.js', 'guia.json', 'dados.json', 'rotas.json', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-180.png', 'icones/lista.png', 'icones/mapa.png'];
-// Ã­cones do jogo usados no guia
+// ícones do jogo usados no guia
 const ICONES_GUIA = ['arma', 'buckme', 'cabide', 'calor-aparencia', 'calor-arma', 'calor-camera', 'calor-nuvem', 'calor-parceiro', 'calor-roupa', 'calor-veiculo', 'camera', 'carro', 'carro-avancado', 'carro-fuga', 'carteira', 'coracao-1', 'coracao-2', 'coracao-3', 'coracao-4', 'coracao-desce', 'coracao-sobe', 'detalhes', 'estrela-1', 'estrela-2', 'estrela-3', 'estrela-4', 'estrela-5', 'key-cloner', 'motor', 'olho', 'pendente', 'perfil-calejado', 'perfil-irrecuperavel', 'perfil-profissional', 'perfil-psicopata', 'perfil-ruptura', 'perfil-violento', 'pino-randy', 'pino-waink', 'protecao', 'rastreador-avancado', 'rastreador-padrao', 'waink'];
 APP.push(...ICONES_GUIA.map((n) => 'icones-guia/' + n + '.png'));
 const TILES = 'leonida-tiles';
@@ -12,7 +12,7 @@ const FOTOS = 'leonida-fotos'; // fotos vistas ficam guardadas (servem aos dois 
 const LIMITE_TILES = 4000;
 
 self.addEventListener('install', (e) => {
-  // cache: 'reload' para nÃ£o guardar uma cÃ³pia velha que o navegador ainda tinha
+  // cache: 'reload' para não guardar uma cópia velha que o navegador ainda tinha
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(APP.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
@@ -50,9 +50,9 @@ self.addEventListener('fetch', (e) => {
   }
 
   if (url.origin === location.origin) {
-    // rede primeiro (pega atualizaÃ§Ã£o), cache se estiver sem internet
+    // rede primeiro (pega atualização), cache se estiver sem internet
     // no-cache: sempre confere com o site se o arquivo mudou (o GitHub deixa o navegador reaproveitar por 10 min)
-    // (abrir a pÃ¡gina Ã© um pedido de navegaÃ§Ã£o, que nÃ£o aceita opÃ§Ãµes: vai pelo endereÃ§o)
+    // (abrir a página é um pedido de navegação, que não aceita opções: vai pelo endereço)
     const fresco = req.mode === 'navigate' ? new Request(url.href, { cache: 'no-cache' }) : new Request(req, { cache: 'no-cache' });
     e.respondWith(fetch(fresco).then((resp) => {
       if (resp.ok) { const cp = resp.clone(); caches.open(VERSAO).then((c) => c.put(req, cp)); }
