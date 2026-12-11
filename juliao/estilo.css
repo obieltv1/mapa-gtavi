@@ -464,3 +464,8 @@ body.com-radar #rota-barra{visibility:hidden}
 .an-marca.on{outline:2px solid var(--rosa)}.an-feitos{margin-top:14px;border-top:1px solid var(--linha);padding-top:10px}
 .an-feitos summary{cursor:pointer;font-weight:600;padding:8px 4px;color:var(--texto-2)}
 .an-feitos .an-mini{opacity:.6}
+.an-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--texto-2)}
+.an-vazio svg{width:22px;height:22px;fill:currentColor;opacity:.7}
+.an-foto.an-vazio svg{width:44px;height:44px}
+.an-vazio small{font-size:10px}
+.an-foto.an-vazio small{font-size:13px}
