@@ -501,3 +501,30 @@ body.com-radar #rota-barra{visibility:hidden}
 /* v48: peça que não vende em loja */
 .tj-origem{display:block;color:var(--sol);margin-top:2px}
 .tj-aviso{border-left:3px solid var(--sol);padding:6px 10px;margin:8px 0;font-size:.9em}
+
+/* v50: catálogo de salões, barbearias e tatuagem */
+.tj-cat-abrir{width:100%;margin:2px 0 12px;justify-content:center}
+.tj-cat{position:fixed;inset:0;z-index:1400;background:rgba(5,8,20,.7);display:flex;justify-content:center;align-items:stretch}
+.tj-cat-caixa{width:min(100%,920px);background:var(--noite);display:flex;flex-direction:column;padding:calc(12px + var(--topo-seguro)) 14px calc(12px + var(--base-segura));gap:10px;overflow:hidden}
+.tj-cat-topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.tj-cat-topo h2{margin:0;font-family:var(--titulo);font-size:26px;line-height:1.1}
+.tj-cat-topo p{margin:4px 0 0;color:var(--texto-2);font-size:13px}
+.tj-cat-abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex:none;scrollbar-width:none}
+.tj-cat-abas .chip{flex:none;cursor:pointer}
+.tj-cat-abas .chip small{color:var(--texto-2);font-variant-numeric:tabular-nums}
+.tj-cat-abas .chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.tj-cat-abas .chip.on small{color:#fff}
+.tj-cat-filtro{display:flex;flex-direction:column;gap:8px;flex:none}
+.tj-cat-filtro .tj-busca{margin:0}
+.tj-cat-grade{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;align-content:start;padding-bottom:8px}
+.tj-cat-item{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:12px;border:1px solid var(--linha);background:var(--superficie);color:var(--texto);text-align:left;cursor:zoom-in}
+.tj-cat-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#0b1028}
+.tj-cat-item span{font-size:13px;font-weight:600;line-height:1.2}
+.tj-cat-item small{font-size:11px;color:var(--texto-2)}
+.tj-cat-item:focus-visible{outline:2px solid var(--rosa)}
+.tj-cat-mais{flex:none;justify-content:center}
+.tj-visor img[src*="/pg/"]{width:min(86vw,440px)}
+.tj-visor figcaption{text-align:center;max-width:min(92vw,560px)}
+.tj-visor-info{margin:6px 0 0;font-weight:400;font-size:14px;color:#dcd6f5}
+.tj-visor-onde{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.tj-visor-onde .chip{cursor:pointer;color:var(--texto)}
