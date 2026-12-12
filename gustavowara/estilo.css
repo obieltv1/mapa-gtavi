@@ -498,3 +498,6 @@ body.com-radar #rota-barra{visibility:hidden}
 /* v47: foto da peça tocável */
 .tj-zoom-peca{padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;flex-shrink:0;line-height:0}
 .tj-zoom-peca:focus-visible{outline:2px solid var(--rosa)}
+/* v48: peça que não vende em loja */
+.tj-origem{display:block;color:var(--sol);margin-top:2px}
+.tj-aviso{border-left:3px solid var(--sol);padding:6px 10px;margin:8px 0;font-size:.9em}
