@@ -557,3 +557,7 @@ body.com-radar #rota-barra{visibility:hidden}
 .cem-caixa .prog-total{flex:none}
 .cem-lista{flex:1;overflow-y:auto;padding-bottom:8px}
 .cem-lista .prog-c{cursor:pointer}.btn-cem{border-radius:24px}
+
+/* v53: porcentagem do jogo no resumo do 100% */
+.cem-jogo{display:block;margin:0 auto 14px;padding:9px 16px;border-radius:999px;border:1px solid var(--sol);background:transparent;color:var(--sol);font:inherit;font-weight:600;cursor:pointer}
+.cem-jogo:hover{background:color-mix(in srgb,var(--sol) 14%,transparent)}
