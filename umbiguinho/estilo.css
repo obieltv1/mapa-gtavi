@@ -486,3 +486,12 @@ body.com-radar #rota-barra{visibility:hidden}
 .tj-visor img{max-width:min(92vw,720px);max-height:82vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);cursor:default}
 .tj-visor figcaption{color:#fff;font-weight:600}
 .tj-visor-x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px}
+
+/* v43: plano de compras (Jason + Lucia) */
+.tj-plano{border:1px solid var(--linha);border-radius:14px;padding:10px;margin:10px 0;display:grid;gap:8px}
+.tj-plano ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tj-plano li{display:flex;align-items:center;gap:6px}
+.tj-plano li .tj-item{flex:1;min-width:0}
+.tj-plano li img{width:48px;height:64px;object-fit:cover;border-radius:8px}
+.tj-plano-vazio{font-size:.85em;opacity:.7}
+.tj-por-plano.on{border-color:var(--rosa);color:var(--rosa)}
