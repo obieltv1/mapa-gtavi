@@ -561,3 +561,8 @@ body.com-radar #rota-barra{visibility:hidden}
 /* v53: porcentagem do jogo no resumo do 100% */
 .cem-jogo{display:block;margin:0 auto 14px;padding:9px 16px;border-radius:999px;border:1px solid var(--sol);background:transparent;color:var(--sol);font:inherit;font-weight:600;cursor:pointer}
 .cem-jogo:hover{background:color-mix(in srgb,var(--sol) 14%,transparent)}
+
+/* v54: nome da próxima parada sempre visível (antes virava '...' no celular) */
+.rota-barra .rota-txt{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.3;font-size:13px}
+.rota-barra .rota-txt .rota-abrir{all:unset;display:inline;cursor:pointer;font-weight:700;color:var(--texto);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+.rota-barra .rota-txt small{display:block;font-size:11px;opacity:.85}
