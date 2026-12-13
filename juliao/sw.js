@@ -1,7 +1,7 @@
 // Guarda o app para abrir sem internet; os pedaÃ§os do mapa vÃ£o ficando guardados conforme vocÃª navega.
 // o nome do cache leva a pasta, para o mapa do Biel e o do pai nÃ£o apagarem o cache um do outro
 const BASE = new URL('./', self.location).pathname;
-const VERSAO = 'leonida-v56' + BASE;
+const VERSAO = 'leonida-v57' + BASE;
 const APP = ['./', 'index.html', 'estilo.css', 'app.js', 'guia.js', 'novidades.js', 'trajes.js', 'animais.js', 'animais.json', 'trava.js', 'guia.json', 'dados.json', 'rotas.json', 'manifest.webmanifest',
   'vendor/leaflet.js', 'vendor/leaflet.css', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/icone-180.png', 'icones/lista.png', 'icones/mapa.png'];
 // Ã­cones do jogo usados no guia
@@ -13,7 +13,15 @@ const LIMITE_TILES = 4000;
 
 self.addEventListener('install', (e) => {
   // cache: 'reload' para nÃ£o guardar uma cÃ³pia velha que o navegador ainda tinha
-  e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(APP.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  // guarda um por um e confere que não veio vazio (v57)
+  e.waitUntil(caches.open(VERSAO).then((c) => Promise.all(APP.map(async (u) => {
+    for (let i = 0; i < 3; i++) {
+      try {
+        const r = await fetch(new Request(u, { cache: 'reload' }));
+        if (r.ok && (await r.clone().arrayBuffer()).byteLength > 0) { await c.put(u, r); return; }
+      } catch (err) {}
+    }
+  }))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -54,10 +62,21 @@ self.addEventListener('fetch', (e) => {
     // no-cache: sempre confere com o site se o arquivo mudou (o GitHub deixa o navegador reaproveitar por 10 min)
     // (abrir a pÃ¡gina Ã© um pedido de navegaÃ§Ã£o, que nÃ£o aceita opÃ§Ãµes: vai pelo endereÃ§o)
     const fresco = req.mode === 'navigate' ? new Request(url.href, { cache: 'no-cache' }) : new Request(req, { cache: 'no-cache' });
-    e.respondWith(fetch(fresco).then((resp) => {
-      if (resp.ok) { const cp = resp.clone(); caches.open(VERSAO).then((c) => c.put(req, cp)); }
-      return resp;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
+    // v57: arquivo que chega vazio (cópia quebrada no navegador) é baixado de novo direto do site e nunca é guardado
+    const ehVazio = async (r) => r.ok && r.status !== 204 && (await r.clone().arrayBuffer()).byteLength === 0;
+    e.respondWith((async () => {
+      try {
+        let resp = await fetch(fresco);
+        if (await ehVazio(resp)) resp = await fetch(new Request(url.href, { cache: 'reload' }));
+        if (await ehVazio(resp)) throw new Error('vazio');
+        if (resp.ok) { const cp = resp.clone(); caches.open(VERSAO).then((c) => c.put(req, cp)); }
+        return resp;
+      } catch (err) {
+        const r = await caches.match(req, { ignoreSearch: true });
+        if (r && !(await ehVazio(r))) return r;
+        return fetch(new Request(url.href, { cache: 'reload' })).catch(() => caches.match('index.html'));
+      }
+    })());
     return;
   }
 
