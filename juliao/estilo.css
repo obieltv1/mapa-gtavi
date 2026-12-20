@@ -566,3 +566,27 @@ body.com-radar #rota-barra{visibility:hidden}
 .rota-barra .rota-txt{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.3;font-size:13px}
 .rota-barra .rota-txt .rota-abrir{all:unset;display:inline;cursor:pointer;font-weight:700;color:var(--texto);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
 .rota-barra .rota-txt small{display:block;font-size:11px;opacity:.85}
+/* v66: os animais que faltam no mapa */
+.an-falta{margin:12px 0;padding:12px;border-radius:12px;background:var(--superficie);border:1px solid var(--linha)}
+.an-falta .chip:not(.on){background:var(--superficie-2)}
+.an-falta .chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.an-falta .an-leg{margin:10px 0 0}
+.an-perto{list-style:none;counter-reset:p;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.an-perto li{counter-increment:p;display:flex;align-items:center;gap:8px}
+.an-perto li::before{content:counter(p) "º";width:28px;flex:none;font-weight:700;color:var(--sol);text-align:right}
+.an-perto .tj-item{flex:1;min-width:0}
+.an-pino{border-radius:50%;border:3px solid var(--rosa);background:var(--noite);box-shadow:0 2px 8px rgba(5,8,25,.6);cursor:pointer}
+.leaflet-container .an-pino img{width:38px!important;height:38px!important;max-width:none!important;object-fit:cover;border-radius:50%;display:block}
+.an-pino svg{width:100%;height:100%;padding:7px;fill:#fff;box-sizing:border-box}
+.an-pino b{position:absolute;right:-9px;top:-9px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--sol);color:#0E1430;font:700 13px/22px var(--corpo);text-align:center;box-sizing:border-box}
+.an-popup .leaflet-popup-content-wrapper,.an-popup .leaflet-popup-tip{background:var(--noite);color:var(--texto);border-radius:14px}
+.an-popup .leaflet-popup-tip{border-radius:0}
+.an-popup .leaflet-popup-content{margin:14px;font-family:var(--corpo);min-width:230px}
+.an-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.an-pop>b{display:block;margin-bottom:10px;color:var(--sol)}
+.an-pop li{display:flex;gap:10px;font-size:14px}
+.leaflet-container .an-pop li>img{width:72px!important;height:54px;object-fit:cover;border-radius:10px;flex:none}
+.an-pop small{display:block;color:var(--texto-2);margin:2px 0 8px}
+.an-pop-bts{display:flex;gap:6px}
+.an-pop .chip{color:var(--texto)}
+.an-pop .chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
