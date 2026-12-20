@@ -590,3 +590,11 @@ body.com-radar #rota-barra{visibility:hidden}
 .an-pop-bts{display:flex;gap:6px}
 .an-pop .chip{color:var(--texto)}
 .an-pop .chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+
+/* v67: lugar embaixo do nome e quadro dos rifles */
+.an-lista .an-onde { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.an-rifles { margin: 10px 0; font-size: 13px; line-height: 1.45; }
+.an-rifles summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.an-rifles p { margin: 0 0 8px; }
+.an-rifles p b { display: block; }
+.an-rifles ul { margin: 0; padding-left: 18px; }
