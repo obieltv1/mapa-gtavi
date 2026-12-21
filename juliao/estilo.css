@@ -598,3 +598,9 @@ body.com-radar #rota-barra{visibility:hidden}
 .an-rifles p { margin: 0 0 8px; }
 .an-rifles p b { display: block; }
 .an-rifles ul { margin: 0; padding-left: 18px; }
+
+/* v69: listas do Bret */
+.an-bret { margin: 8px 0; border-radius: 10px; background: rgba(255,255,255,.04); padding: 0 8px; }
+.an-bret summary { cursor: pointer; padding: 10px 2px; }
+.an-bret summary small { display: block; opacity: .7; font-size: 12px; margin-top: 2px; }
+.an-bret.feito summary b { color: #3ddc84; }
